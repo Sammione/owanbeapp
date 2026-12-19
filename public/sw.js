@@ -1,4 +1,4 @@
-// OwanbeFit PWA Service Worker & Push Notification Handler
+// OwambeFit PWA Service Worker & Push Notification Handler
 const CACHE_NAME = "owanbefit-cache-v1";
 const STATIC_ASSETS = ["/", "/manifest.json", "/logo.png"];
 
@@ -25,7 +25,7 @@ self.addEventListener("activate", (event) => {
 // Push notification event listener
 self.addEventListener("push", (event) => {
   let data = {
-    title: "OwanbeFit Rental Reminder",
+    title: "OwambeFit Rental Reminder",
     body: "You have an upcoming event milestone update.",
     url: "/me?tab=rentals",
   };

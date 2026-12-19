@@ -3,6 +3,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { Icon } from "@/components/Icon";
 
 function safeNext(n: string | null) {
   return n && n.startsWith("/") && !n.startsWith("//") ? n : "/";
@@ -144,139 +145,28 @@ function LoginInner() {
   }
 
   return (
-    <div className="container narrow" style={{ maxWidth: 480 }}>
-      {/* 1-Click Demo Testing Hub Card */}
-      {/* 1-Click Demo Testing Hub Card */}
-      <div
-        className="box"
-        style={{
-          background: "var(--bg-subtle)",
-          border: "1px solid var(--border)",
-          borderRadius: "var(--radius-lg, 12px)",
-          padding: 16,
-          marginBottom: 24,
-        }}
-      >
-        <div className="row between" style={{ alignItems: "center", marginBottom: 8 }}>
-          <strong style={{ fontSize: "0.95rem", color: "var(--accent-gold, #D4AF37)", letterSpacing: "0.02em" }}>Direct Test Accounts</strong>
-          <span className="pill ok" style={{ fontSize: "0.75rem" }}>Instant Access</span>
-        </div>
-        <p className="small muted" style={{ margin: "0 0 14px", color: "var(--ink-secondary)" }}>
-          Select any persona to test the platform immediately:
-        </p>
-
-        <div className="stack g10">
-          {DEMO_PERSONAS.map((p) => {
-            const isLoggingIn = demoLoading === p.email;
-            return (
-              <div
-                key={p.email}
-                style={{
-                  background: "var(--bg-elevated)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-md, 8px)",
-                  padding: "12px 14px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 8,
-                  boxShadow: "var(--shadow-subtle)",
-                }}
-              >
-                <div className="row between" style={{ alignItems: "center" }}>
-                  <strong style={{ color: "var(--ink)", fontSize: "0.92rem" }}>{p.roleTitle}</strong>
-                  <span className={`pill small ${p.badgeTone}`}>{p.badge}</span>
-                </div>
-                <p className="small muted" style={{ margin: 0, color: "var(--ink-secondary)", lineHeight: 1.45 }}>{p.desc}</p>
-                <div className="row between" style={{ alignItems: "center", marginTop: 4 }}>
-                  <code style={{ fontSize: "0.78rem", color: "var(--ink-muted)", background: "var(--bg-inset)", padding: "2px 8px", borderRadius: 4 }}>
-                    {p.email}
-                  </code>
-                  <button
-                    type="button"
-                    className="btn small ghost"
-                    disabled={loading || !!demoLoading}
-                    onClick={() => triggerDemoLogin(p)}
-                    style={{ whiteSpace: "nowrap", height: 32, fontSize: "0.82rem", fontWeight: 600 }}
-                  >
-                    {isLoggingIn ? "Signing in…" : "Sign in →"}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <details style={{ marginTop: 14, fontSize: "0.82rem" }}>
-          <summary style={{ cursor: "pointer", color: "var(--accent-gold, #D4AF37)", fontWeight: 600 }}>
-            Show demo passwords & credentials
-          </summary>
-          <div
-            style={{
-              marginTop: 8,
-              padding: 10,
-              background: "var(--bg-inset)",
-              border: "1px solid var(--border)",
-              borderRadius: 6,
-              color: "var(--ink-secondary)",
-            }}
-            className="stack g4"
-          >
-            <div><strong style={{ color: "var(--ink)" }}>Admin:</strong> <code>admin@owanbefit.com</code> · Pass: <code>OwambeAdmin2026!</code></div>
-            <div><strong style={{ color: "var(--ink)" }}>Borrower:</strong> <code>borrower@owanbefit.com</code> · Pass: <code>OwambeBorrower2026!</code></div>
-            <div><strong style={{ color: "var(--ink)" }}>Vendor:</strong> <code>vendor@owanbefit.com</code> · Pass: <code>OwambeVendor2026!</code></div>
-            <div><strong style={{ color: "var(--ink)" }}>Hall Manager:</strong> <code>hallowner@owanbefit.com</code> · Pass: <code>OwambeHall2026!</code></div>
-            <div><strong style={{ color: "var(--ink)" }}>Owner Admin:</strong> <code>sammione531@gmail.com</code> · Pass: <code>OwambeAdmin2026!</code></div>
-          </div>
-        </details>
-      </div>
-
-      {/* Dedicated Hall & Venue Portal Callout */}
-      <div
-        className="box"
-        style={{
-          background: "linear-gradient(135deg, rgba(22, 83, 55, 0.1) 0%, rgba(212, 175, 55, 0.08) 100%)",
-          border: "1px solid rgba(22, 83, 55, 0.3)",
-          borderRadius: 8,
-          padding: "12px 16px",
-          marginBottom: 20,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 12,
-        }}
-      >
-        <div>
-          <strong style={{ fontSize: "0.92rem", display: "block" }}>🏛️ Managing an Event Hall or Marquee?</strong>
-          <span className="tiny muted">
-            Access 5-photo upload, date availability, and ₦7,500/mo token subscription.
-          </span>
-        </div>
-        <Link href="/halls/login" className="btn small" style={{ background: "var(--grade-a, #165337)", color: "#fff", whiteSpace: "nowrap" }}>
-          Venue Portal →
-        </Link>
-      </div>
-
+    <div className="container narrow login-page" style={{ maxWidth: 440 }}>
       {/* Standard Sign In Form */}
-      <div className="stack g6" style={{ marginBottom: 16 }}>
+      <div className="stack g6" style={{ marginBottom: 8 }}>
         <h1>Sign in</h1>
-        <p className="muted">Enter your account credentials or switch to one-time email code.</p>
+        <p className="muted">Welcome back. Use your password or get a one-time code by email.</p>
       </div>
 
       {/* Auth Mode Toggle */}
-      <div className="row g8" style={{ marginBottom: 16 }}>
+      <div className="seg login-mode-toggle" role="group" aria-label="Sign-in method">
         <button
           type="button"
-          className={`btn small ${authMode === "password" ? "" : "ghost"}`}
+          aria-pressed={authMode === "password"}
           onClick={() => { setAuthMode("password"); setError(""); }}
         >
-          Password Sign-In
+          Password
         </button>
         <button
           type="button"
-          className={`btn small ${authMode === "otp" ? "" : "ghost"}`}
+          aria-pressed={authMode === "otp"}
           onClick={() => { setAuthMode("otp"); setError(""); }}
         >
-          Email OTP / Code
+          Email code
         </button>
       </div>
 
@@ -365,6 +255,47 @@ function LoginInner() {
           </button>
         </form>
       )}
+
+      {/* Venue managers have their own portal */}
+      <p className="small muted login-venue-link">
+        Managing an event hall or marquee?{" "}
+        <Link href="/halls/login">Go to the Venue Portal <Icon name="arrow" size={14} stroke={2.2} /></Link>
+      </p>
+
+      {/* Test accounts, folded away under the real form */}
+      <details className="demo-accounts">
+        <summary>
+          <span>Try a test account</span>
+          <span className="pill ok tiny">Instant access</span>
+        </summary>
+        <p className="small muted" style={{ margin: "4px 0 12px" }}>
+          Sign in as any of these demo personas to explore the platform.
+        </p>
+        <div className="stack g8">
+          {DEMO_PERSONAS.map((p) => {
+            const isLoggingIn = demoLoading === p.email;
+            return (
+              <div key={p.email} className="demo-persona">
+                <div style={{ minWidth: 0 }}>
+                  <div className="row g8 wrap" style={{ alignItems: "center" }}>
+                    <strong className="small">{p.roleTitle}</strong>
+                    <span className={`pill tiny ${p.badgeTone}`}>{p.badge}</span>
+                  </div>
+                  <p className="tiny muted" style={{ margin: "4px 0 0", lineHeight: 1.45 }}>{p.desc}</p>
+                </div>
+                <button
+                  type="button"
+                  className="btn small ghost"
+                  disabled={loading || !!demoLoading}
+                  onClick={() => triggerDemoLogin(p)}
+                >
+                  {isLoggingIn ? "Signing in…" : "Sign in"}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </details>
     </div>
   );
 }

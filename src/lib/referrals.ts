@@ -1,5 +1,5 @@
 /**
- * Referral / Invite System for OwanbeFit
+ * Referral / Invite System for OwambeFit
  * "Invite a friend, earn ₦500 off your next rental"
  */
 
@@ -52,7 +52,9 @@ export function isValidReferralCode(code: string, currentUserId?: string | null)
 
   // System promotional codes
   const PROMO_CODES: Record<string, number> = {
-    "OWANBEFIT": 500,
+    "OWAMBEFIT": 500,
+    "OWAMBEFIT500": 500,
+    "OWANBEFIT": 500, // legacy spelling, kept so old codes still work
     "OWANBEFIT500": 500,
     "OWAMBE500": 500,
     "OWAMBEWELCOME": 500,
@@ -96,6 +98,6 @@ export function isValidReferralCode(code: string, currentUserId?: string | null)
  */
 export function getWhatsAppReferralLink(code: string, origin: string = ""): string {
   const inviteUrl = `${origin}/?ref=${encodeURIComponent(code)}`;
-  const text = `Hey! I'm using owambeFit to rent luxury Aso-ebi, Agbada & event essentials in Lagos without breaking the bank. Use my invite code *${code}* to get *₦500 OFF* your next rental booking here: ${inviteUrl}`;
+  const text = `Hey! I'm using OwambeFit to rent luxury Aso-ebi, Agbada & event essentials in Lagos without breaking the bank. Use my invite code *${code}* to get *₦500 OFF* your next rental booking here: ${inviteUrl}`;
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }

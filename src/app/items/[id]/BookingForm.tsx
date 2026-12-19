@@ -190,7 +190,7 @@ export function BookingForm({
           </div>
           <a
             href={`https://wa.me/2348033221100?text=${encodeURIComponent(
-              `Hello owambeFit, I want to order custom souvenirs: "${title || "Souvenir Batch"}" for my event on ${eventDate ? niceDate(eventDate) : "an upcoming date"}. Names to print: ${customText || "[Pending]"}.`
+              `Hello OwambeFit, I want to order custom souvenirs: "${title || "Souvenir Batch"}" for my event on ${eventDate ? niceDate(eventDate) : "an upcoming date"}. Names to print: ${customText || "[Pending]"}.`
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -215,7 +215,7 @@ export function BookingForm({
           </div>
           <a
             href={`https://wa.me/2348033221100?text=${encodeURIComponent(
-              `Hello, I saw your hall "${title || "Event Hall"}" on owambeFit. I would like to schedule a physical tour and check availability for my event on ${eventDate ? niceDate(eventDate) : "an upcoming date"}.`
+              `Hello, I saw your hall "${title || "Event Hall"}" on OwambeFit. I would like to schedule a physical tour and check availability for my event on ${eventDate ? niceDate(eventDate) : "an upcoming date"}.`
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -320,7 +320,7 @@ export function BookingForm({
             <strong>{naira(total)}</strong>
           </div>
           <span className="tiny muted" style={{ display: "block", marginTop: 6 }}>
-            * Your ₦50,000 commitment deposit is held safely in owambeFit Escrow until physical inspection is concluded. Balance paid before event date.
+            * Your ₦50,000 commitment deposit is held safely in OwambeFit Escrow until physical inspection is concluded. Balance paid before event date.
           </span>
         </div>
       ) : (

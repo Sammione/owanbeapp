@@ -45,12 +45,12 @@ export default async function ItemPage({
     demoVenue
       ? Promise.resolve({ data: { first_name: "Verified Venue Partner", area: demoVenue.hub_area } })
       : demoSouvenir
-      ? Promise.resolve({ data: { first_name: "owambeFit In-House Production", area: "All Lagos Zones" } })
+      ? Promise.resolve({ data: { first_name: "OwambeFit In-House Production", area: "All Lagos Zones" } })
       : supabase.from("owner_public").select("first_name,area").eq("id", item.owner_id).maybeSingle(),
     demoVenue
       ? Promise.resolve({ data: { id: "hub-venue", name: "Direct On-Site Inspection", area: demoVenue.hub_area, address: "Lagos Venue", phone: "080 3322 1100" } as Hub })
       : demoSouvenir
-      ? Promise.resolve({ data: { id: "hub-souvenir", name: "Official owambeFit Dispatch", area: "Lagos Statewide", address: "Direct Doorstep / Venue Delivery or Hub Pickup", phone: "080 3322 1100" } as Hub })
+      ? Promise.resolve({ data: { id: "hub-souvenir", name: "Official OwambeFit Dispatch", area: "Lagos Statewide", address: "Direct Doorstep / Venue Delivery or Hub Pickup", phone: "080 3322 1100" } as Hub })
       : item.hub_id
       ? supabase.from("hubs").select("*").eq("id", item.hub_id).maybeSingle<Hub>()
       : Promise.resolve({ data: null }),
@@ -151,7 +151,7 @@ export default async function ItemPage({
             <div className="stack" style={{ flex: 1 }}>
               <div className="row g6" style={{ alignItems: "center" }}>
                 <strong className="small">
-                  {isOwner ? "Your Listing (Private Wardrobe)" : "Verified owambeFit Partner · Lagos"}
+                  {isOwner ? "Your Listing (Private Wardrobe)" : "Verified OwambeFit Partner · Lagos"}
                 </strong>
               </div>
               <span className="muted tiny">
@@ -284,7 +284,7 @@ export default async function ItemPage({
                   <span style={{ color: "var(--grade-a, #165337)" }}>Paystack Escrow Protection</span>
                 </div>
                 <p className="tqc-desc" style={{ color: "var(--ink-secondary)" }}>
-                  Your payment is safely held by owambeFit. The caterer / vendor is only paid after your event is successfully delivered to your satisfaction.
+                  Your payment is safely held by OwambeFit. The caterer / vendor is only paid after your event is successfully delivered to your satisfaction.
                 </p>
               </div>
             </div>
@@ -331,16 +331,16 @@ export default async function ItemPage({
             </div>
           )}
 
-          {/* Official owambeFit Custom Souvenir Fulfillment Specifications */}
+          {/* Official OwambeFit Custom Souvenir Fulfillment Specifications */}
           {isSouvenirCategory(item.category) && (
             <div className="measurement-box" style={{ borderColor: "rgba(212, 175, 55, 0.4)" }}>
               <div className="row between">
                 <div className="row g8" style={{ alignItems: "center" }}>
                   <Icon name="sparkles" size={20} stroke={2} />
-                  <h3 style={{ margin: 0 }}>Official owambeFit Fulfillment</h3>
+                  <h3 style={{ margin: 0 }}>Official OwambeFit Fulfillment</h3>
                 </div>
                 <span className="tiny" style={{ background: "linear-gradient(135deg, #967022 0%, #D4AF37 100%)", color: "#000", fontWeight: 700, padding: "3px 10px", borderRadius: 4 }}>
-                  Direct From owambeFit
+                  Direct From OwambeFit
                 </span>
               </div>
               <div className="grid2" style={{ gap: 10, marginTop: 10 }}>
@@ -368,7 +368,7 @@ export default async function ItemPage({
                   <span style={{ color: "var(--accent-gold, #D4AF37)" }}>100% Quality &amp; Branding Guarantee</span>
                 </div>
                 <p className="tqc-desc" style={{ color: "var(--ink-secondary)" }}>
-                  Produced, branded, and packaged directly by the owambeFit team. No random third-party vendors. A high-resolution digital 3D proof is sent to you on WhatsApp for approval before mass production.
+                  Produced, branded, and packaged directly by the OwambeFit team. No random third-party vendors. A high-resolution digital 3D proof is sent to you on WhatsApp for approval before mass production.
                 </p>
               </div>
             </div>

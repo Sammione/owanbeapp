@@ -63,7 +63,7 @@ export default function BundlesPage() {
           <Icon name="back" stroke={2} />
         </Link>
         <span className="pill ok" style={{ textTransform: "uppercase", fontSize: "0.75rem", letterSpacing: 1 }}>
-          ✨ Complete The Look Studio
+          Complete the Look
         </span>
       </div>
 
@@ -96,7 +96,7 @@ export default function BundlesPage() {
                 transition: "all 0.2s ease",
               }}
             >
-              {bundle.gender === "women" ? "👑 " : "🤴 "} {bundle.title}
+              {bundle.title}
             </button>
           );
         })}
@@ -105,7 +105,7 @@ export default function BundlesPage() {
       {/* Active Bundle Showcase Grid */}
       <div className="grid2" style={{ gap: 24, alignItems: "start" }}>
         {/* Left Column: 4 Bundle Slots */}
-        <div className="stack g14">
+        <div className="stack g12">
           <div className="row between" style={{ alignItems: "baseline" }}>
             <h2 style={{ fontSize: "1.2rem", margin: 0 }}>4-Piece Ensemble Elements</h2>
             <span className="tiny muted">Toggle elements to customize</span>
@@ -245,9 +245,9 @@ export default function BundlesPage() {
               }}
             >
               {added ? (
-                <>✔ Complete Look Added to Basket!</>
+                <><Icon name="check" size={18} stroke={2.4} /> Added to basket</>
               ) : (
-                <>✨ Add Complete Look to Basket ({selectedItems.length} Pieces) →</>
+                <>Add look to basket ({selectedItems.length} {selectedItems.length === 1 ? "piece" : "pieces"}) <Icon name="arrow" size={18} stroke={2.2} /></>
               )}
             </button>
             <span
@@ -265,15 +265,15 @@ export default function BundlesPage() {
 
           <div className="stack g6" style={{ marginTop: 20, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.15)" }}>
             <div className="row g6 tiny" style={{ color: "rgba(255,255,255,0.8)" }}>
-              <span style={{ color: "#4ADE80" }}>✔</span>
+              <span style={{ color: "#4ADE80", display: "inline-flex" }}><Icon name="check" size={14} stroke={2.4} /></span>
               <span>All 4 elements color-matched by professional owambe stylists</span>
             </div>
             <div className="row g6 tiny" style={{ color: "rgba(255,255,255,0.8)" }}>
-              <span style={{ color: "#4ADE80" }}>✔</span>
+              <span style={{ color: "#4ADE80", display: "inline-flex" }}><Icon name="check" size={14} stroke={2.4} /></span>
               <span>Hospital-grade dry cleaned &amp; boxed together</span>
             </div>
             <div className="row g6 tiny" style={{ color: "rgba(255,255,255,0.8)" }}>
-              <span style={{ color: "#4ADE80" }}>✔</span>
+              <span style={{ color: "#4ADE80", display: "inline-flex" }}><Icon name="check" size={14} stroke={2.4} /></span>
               <span>Consolidated single delivery fee across all 4 items</span>
             </div>
           </div>

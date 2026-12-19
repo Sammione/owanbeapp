@@ -16,7 +16,7 @@ const COMPLEMENTARY_ITEMS: Record<string, BundleItem[]> = {
       category: "Gele",
       price: 10000,
       deposit: 8000,
-      photos: ["https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"],
+      photos: [], // TODO: add a real product photo
       size_label: "Pre-tied Velcro",
       slot: "gele",
     },
@@ -26,7 +26,7 @@ const COMPLEMENTARY_ITEMS: Record<string, BundleItem[]> = {
       category: "Beads & jewelry",
       price: 15000,
       deposit: 15000,
-      photos: ["https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80"],
+      photos: [], // TODO: add a real product photo
       size_label: "Multi-tier Collar",
       slot: "beads",
     },
@@ -48,7 +48,7 @@ const COMPLEMENTARY_ITEMS: Record<string, BundleItem[]> = {
       category: "Gele",
       price: 6000,
       deposit: 5000,
-      photos: ["https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=800&q=80"],
+      photos: [], // TODO: add a real product photo
       size_label: "Size 22.5″",
       slot: "gele",
     },
@@ -58,7 +58,7 @@ const COMPLEMENTARY_ITEMS: Record<string, BundleItem[]> = {
       category: "Beads & jewelry",
       price: 12000,
       deposit: 15000,
-      photos: ["https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80"],
+      photos: [], // TODO: add a real product photo
       size_label: "Heavy Gauge",
       slot: "beads",
     },

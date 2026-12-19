@@ -11,7 +11,7 @@ import { SupportWidget } from "@/components/SupportWidget";
 import { ReferralBanner } from "@/components/ReferralBanner";
 
 export const metadata: Metadata = {
-  title: "owambeFit – Luxury Traditional Attire Rental | Lagos",
+  title: "OwambeFit – Attire, Venues & Event Essentials for your Owambe | Lagos",
   description:
     "Rent bespoke Aso-ebi, Agbada, pre-tied Gele, and royal coral beads across Ikotun, Egbeda, and Igando. Inspected and dry-cleaned at neighborhood hubs.",
   icons: {
@@ -52,16 +52,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <ReferralBanner />
           <div className="shell">
             <header className="topbar">
-              <Link href="/" className="brand-logo" aria-label="owambeFit Home">
+              <Link href="/" className="brand-logo" aria-label="OwambeFit Home">
                 <Image
-                  src="/logo.png"
-                  alt="owambeFit"
-                  width={44}
-                  height={44}
+                  src="/logo-mark.png"
+                  alt=""
+                  width={40}
+                  height={40}
                   className="brand-logo-img"
                   priority
                 />
-                <span className="brand-name">owambeFit</span>
+                <span className="brand-name">OwambeFit</span>
               </Link>
 
               <TopLinks signedIn={!!user} staff={staff} />
@@ -85,17 +85,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <footer className="luxury-footer">
             <div className="footer-top">
               <div className="footer-brand">
-                <Link href="/" className="footer-logo-link" aria-label="owambeFit Home">
+                <Link href="/" className="footer-logo-link" aria-label="OwambeFit Home">
                   <Image
                     src="/logo.png"
-                    alt="owambeFit"
+                    alt="OwambeFit"
                     width={80}
                     height={80}
                     className="footer-logo-img"
                   />
                 </Link>
                 <p className="footer-tagline">
-                  A peer-to-peer wardrobe sharing marketplace for Lagos, Nigeria. Every outfit is audited, graded, and hospital-grade sanitized by partner tailor shops and boutiques.
+                  Lagos’ one-stop marketplace for your owambe: traditional attire, event halls, party equipment, caterers and custom souvenirs. Every rental is inspected and cleaned at a partner hub.
                 </p>
                 <p className="small muted">
                   Partner Hubs: Ikotun Roundabout · Akowonjo Road, Egbeda · LASU-Iba Road, Igando
@@ -116,7 +116,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <Link href="/?pillar=equipment&category=Cooking+Pots+%26+Burners">Cast-Iron Party Pots</Link>
                   <Link href="/?pillar=services&category=Party+Catering+%26+Jollof">Party Catering & Jollof</Link>
                   <Link href="/?pillar=equipment&category=Chafing+Dishes+%26+Food+Warmers">Chafing Dishes</Link>
-                  <Link href="/?pillar=souvenirs" style={{ color: "var(--accent-gold, #D4AF37)", fontWeight: 600 }}>Custom Souvenirs (by owambeFit)</Link>
+                  <Link href="/?pillar=souvenirs">Custom Souvenirs</Link>
                 </div>
                 <div className="footer-col">
                   <h4>Partners & Vendors</h4>
@@ -128,7 +128,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </div>
                 <div className="footer-col">
                   <h4>Platform & Story</h4>
-                  <Link href="/about" style={{ color: "var(--accent, #D4AF37)", fontWeight: 600 }}>About Us & Founders</Link>
+                  <Link href="/about">About Us & Founders</Link>
                   <p className="small muted">Hub Quality & Hygiene Audit</p>
                   <p className="small muted">Heavy-Duty Van Delivery</p>
                   <p className="small muted">Paystack Escrow Protection</p>
@@ -139,7 +139,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
             <div className="footer-bottom">
               <span className="copyright">
-                © {new Date().getFullYear()} owambeFit. Lagos, Nigeria.
+                © {new Date().getFullYear()} OwambeFit. Lagos, Nigeria.
               </span>
               <span className="paystack-badge">
                 Payments & Automated Refunds powered by Paystack

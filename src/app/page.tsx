@@ -30,7 +30,7 @@ const PILLARS = [
   { id: "all", label: "All Essentials" },
   { id: "venues", label: "Halls & Venues" },
   { id: "fashion", label: "Attire & Footwear" },
-  { id: "souvenirs", label: "Custom Souvenirs (by owambeFit)" },
+  { id: "souvenirs", label: "Custom Souvenirs" },
   { id: "equipment", label: "Event Equipment" },
   { id: "services", label: "Catering & Services" },
 ] as const;
@@ -104,6 +104,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
 
   const matchingDemoVenues = DEMO_VENUES.filter((v) => {
     if (pillar && pillar !== "all" && pillar !== "venues") return false;
+    if (grade) return false; // demo listings have no condition grade
     if (category && v.category !== category) return false;
     if (event && !v.events.includes(event)) return false;
     if (q) {
@@ -117,6 +118,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
 
   const matchingDemoSouvenirs = DEMO_SOUVENIRS.filter((s) => {
     if (pillar && pillar !== "all" && pillar !== "souvenirs") return false;
+    if (grade) return false; // demo listings have no condition grade
     if (category && s.category !== category) return false;
     if (event && !s.events.includes(event)) return false;
     if (q) {
@@ -147,6 +149,13 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
   };
 
   const isFiltered = !!(q || event || grade || category || color || pillar);
+  const secondaryFilterCount = [event, grade, color].filter(Boolean).length;
+  const showColorFilter = !pillar || pillar === "all" || pillar === "fashion";
+  const pillarLabel = PILLARS.find((p) => p.id === pillar)?.label;
+
+  // The page still works from built-in demo listings when the database can't be reached,
+  // so only tell shoppers about the failure when there is nothing at all to show.
+  if (error) console.warn("[home] could not load items from Supabase, showing demo listings only:", error.message);
   const heroFeaturedItem = items.find((it) => it.photos && it.photos.length > 0) ?? items[0];
 
   let activeCategoryLinks: { name: string; query: string }[] = [];
@@ -255,75 +264,27 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
 
       {/* Feature Highlights: Bundle Builder & Referral Program */}
       {!isFiltered && (
-        <section
-          className="feature-highlights-row"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: 14,
-            marginBottom: 24,
-          }}
-        >
-          {/* Bundle Builder Highlight */}
-          <Link
-            href="/bundles"
-            className="box"
-            style={{
-              padding: "16px 18px",
-              background: "linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(22, 83, 55, 0.08) 100%)",
-              borderColor: "rgba(212, 175, 55, 0.35)",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              textDecoration: "none",
-              color: "inherit",
-              borderRadius: "var(--radius-lg)",
-            }}
-          >
-            <div>
-              <div className="row g6" style={{ alignItems: "center", marginBottom: 3 }}>
-                <span style={{ fontSize: "1.1rem" }}>✨</span>
-                <strong style={{ fontSize: "0.95rem", color: "var(--ink)" }}>Outfit Bundle Builder</strong>
-                <span className="pill ok" style={{ fontSize: "0.68rem" }}>Save 15%</span>
-              </div>
-              <p className="tiny muted" style={{ margin: 0 }}>
-                Pair Aso-ebi + Auto-Gele + Shoes + Beads as a discounted complete look.
-              </p>
-            </div>
-            <span style={{ fontSize: "1.2rem", color: "var(--accent-gold)", fontWeight: 700, marginLeft: 8 }}>
-              →
+        <section className="promo-row">
+          <Link href="/bundles" className="promo-card gold">
+            <span className="promo-icon"><Icon name="sparkle" size={20} stroke={1.8} /></span>
+            <span className="promo-text">
+              <span className="promo-title">
+                Outfit Bundle Builder <span className="pill ok tiny">Save 15%</span>
+              </span>
+              <span className="promo-sub">Pair Aso-ebi, Auto-Gele, shoes and beads as one discounted look.</span>
             </span>
+            <span className="promo-arrow"><Icon name="arrow" size={18} stroke={2} /></span>
           </Link>
 
-          {/* Referral / Invite System Highlight */}
-          <Link
-            href="/me?tab=referrals"
-            className="box"
-            style={{
-              padding: "16px 18px",
-              background: "linear-gradient(135deg, rgba(22, 83, 55, 0.1) 0%, rgba(30, 58, 138, 0.08) 100%)",
-              borderColor: "rgba(22, 83, 55, 0.3)",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              textDecoration: "none",
-              color: "inherit",
-              borderRadius: "var(--radius-lg)",
-            }}
-          >
-            <div>
-              <div className="row g6" style={{ alignItems: "center", marginBottom: 3 }}>
-                <span style={{ fontSize: "1.1rem" }}>🎁</span>
-                <strong style={{ fontSize: "0.95rem", color: "var(--ink)" }}>Invite a Friend, Earn ₦500</strong>
-                <span className="pill" style={{ fontSize: "0.68rem", background: "rgba(22, 83, 55, 0.15)", color: "var(--grade-a)" }}>₦500 Off</span>
-              </div>
-              <p className="tiny muted" style={{ margin: 0 }}>
-                Give friends ₦500 off their first rental and earn ₦500 credit on your next look.
-              </p>
-            </div>
-            <span style={{ fontSize: "1.2rem", color: "var(--grade-a)", fontWeight: 700, marginLeft: 8 }}>
-              →
+          <Link href="/me?tab=referrals" className="promo-card green">
+            <span className="promo-icon"><Icon name="gift" size={20} stroke={1.8} /></span>
+            <span className="promo-text">
+              <span className="promo-title">
+                Invite a friend, earn ₦500 <span className="pill ok tiny">₦500 off</span>
+              </span>
+              <span className="promo-sub">Friends get ₦500 off their first rental; you get ₦500 credit on your next one.</span>
             </span>
+            <span className="promo-arrow"><Icon name="arrow" size={18} stroke={2} /></span>
           </Link>
         </section>
       )}
@@ -383,76 +344,97 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
           })}
         </div>
 
-        {/* Category Navigation Links */}
-        <nav className="category-nav-bar" aria-label="Collections">
-          {activeCategoryLinks.map((c) => {
-            const active = category === c.query || (!category && c.query === "");
-            return (
-              <Link
-                key={c.name}
-                href={link({ category: c.query })}
-                className={`cat-link ${active ? "active" : ""}`}
-              >
-                {c.name}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Aso-Ebi Color Palette Swatches (shown for fashion & all) */}
-        {(!pillar || pillar === "fashion" || pillar === "all") && (
-          <div className="color-swatches-row" aria-label="Filter by Aso-Ebi color code">
-            <span className="color-label-tag">Aso-Ebi Color:</span>
-            {COLORS.map((c) => {
-              const active = color === c.value;
+        {/* Sub-categories for the chosen pillar */}
+        {pillar && pillar !== "all" && (
+          <nav className="category-nav-bar" aria-label="Collections">
+            {activeCategoryLinks.map((c) => {
+              const active = category === c.query || (!category && c.query === "");
               return (
                 <Link
-                  key={c.value}
-                  href={link({ color: active ? "" : c.value })}
-                  className={`swatch-chip ${active ? "active" : ""}`}
-                  aria-pressed={active}
-                  title={`Filter by ${c.name}`}
+                  key={c.name}
+                  href={link({ category: c.query })}
+                  className={`cat-link ${active ? "active" : ""}`}
                 >
-                  <span
-                    className="swatch-circle"
-                    style={{
-                      backgroundColor: c.hex,
-                      border: "border" in c && c.border ? "1px solid #D0D0CE" : undefined,
-                    }}
-                  />
-                  <span>{c.name}</span>
+                  {c.name}
                 </Link>
               );
             })}
-          </div>
+          </nav>
         )}
 
-        {/* Event & Condition Filters (Clean Text Pills) */}
-        <div className="sub-filters-row" aria-label="Filter by event">
-          <Link href={link({ event: "" })} className={`filter-pill ${!event ? "active" : ""}`}>
-            All Events
-          </Link>
-          {EVENTS.map((e) => (
-            <Link key={e} href={link({ event: e })} className={`filter-pill ${event === e ? "active" : ""}`}>
-              {e}
-            </Link>
-          ))}
-        </div>
+        {/* Colour, event and condition filters, folded away until needed */}
+        <details className="more-filters" open={secondaryFilterCount > 0}>
+          <summary>
+            <Icon name="sliders" size={16} stroke={1.8} />
+            Filters
+            {secondaryFilterCount > 0 && <span className="more-filters-count">{secondaryFilterCount}</span>}
+          </summary>
 
-        <div className="sub-filters-row" aria-label="Filter by condition">
-          <Link href={link({ grade: "" })} className={`filter-pill ${!grade ? "active" : ""}`}>
-            Any Condition
-          </Link>
-          <Link href={link({ grade: "A" })} className={`filter-pill ${grade === "A" ? "active" : ""}`}>
-            Grade A (Like New)
-          </Link>
-          <Link href={link({ grade: "B" })} className={`filter-pill ${grade === "B" ? "active" : ""}`}>
-            Grade B (Gently Worn)
-          </Link>
-          <Link href={link({ grade: "C" })} className={`filter-pill ${grade === "C" ? "active" : ""}`}>
-            Grade C (Budget)
-          </Link>
-        </div>
+          <div className="more-filters-body">
+            {showColorFilter && (
+              <div className="filter-group">
+                <span className="color-label-tag">Aso-ebi colour</span>
+                <div className="color-swatches-row" aria-label="Filter by Aso-ebi colour">
+                  {COLORS.map((c) => {
+                    const active = color === c.value;
+                    return (
+                      <Link
+                        key={c.value}
+                        href={link({ color: active ? "" : c.value })}
+                        className={`swatch-chip ${active ? "active" : ""}`}
+                        aria-pressed={active}
+                        title={`Filter by ${c.name}`}
+                      >
+                        <span
+                          className="swatch-circle"
+                          style={{
+                            backgroundColor: c.hex,
+                            border: "border" in c && c.border ? "1px solid #D0D0CE" : undefined,
+                          }}
+                        />
+                        <span>{c.name}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="filter-group">
+              <span className="color-label-tag">Event</span>
+              <div className="sub-filters-row" aria-label="Filter by event">
+                <Link href={link({ event: "" })} className={`filter-pill ${!event ? "active" : ""}`}>
+                  All events
+                </Link>
+                {EVENTS.map((e) => (
+                  <Link key={e} href={link({ event: e })} className={`filter-pill ${event === e ? "active" : ""}`}>
+                    {e}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {showColorFilter && (
+              <div className="filter-group">
+                <span className="color-label-tag">Condition</span>
+                <div className="sub-filters-row" aria-label="Filter by condition">
+                  <Link href={link({ grade: "" })} className={`filter-pill ${!grade ? "active" : ""}`}>
+                    Any condition
+                  </Link>
+                  <Link href={link({ grade: "A" })} className={`filter-pill ${grade === "A" ? "active" : ""}`}>
+                    Grade A (like new)
+                  </Link>
+                  <Link href={link({ grade: "B" })} className={`filter-pill ${grade === "B" ? "active" : ""}`}>
+                    Grade B (gently worn)
+                  </Link>
+                  <Link href={link({ grade: "C" })} className={`filter-pill ${grade === "C" ? "active" : ""}`}>
+                    Grade C (budget)
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </details>
       </div>
 
       {/* Catalog Section Header */}
@@ -466,11 +448,13 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
               : category
               ? category
               : event
-              ? `${event} Attire`
-              : `Outfits near ${area}`}
+              ? `For your ${event.toLowerCase()}`
+              : pillarLabel && pillar !== "all"
+              ? `${pillarLabel} near ${area}`
+              : `Event essentials near ${area}`}
           </h2>
           <p className="small muted">
-            {items.length} {items.length === 1 ? "item" : "items"} available for this weekend
+            {items.length} {items.length === 1 ? "listing" : "listings"} available for this weekend
           </p>
         </div>
 
@@ -481,10 +465,14 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
         )}
       </div>
 
-      {error && (
-        <p className="notice bad">
-          Unable to load outfits. Please refresh or verify your connection.
-        </p>
+      {error && items.length === 0 && (
+        <div className="empty">
+          <p className="strong">We couldn’t load listings just now</p>
+          <p className="small muted">Please check your connection and try again in a moment.</p>
+          <Link href={link({})} className="btn small ghost" style={{ marginTop: 8 }}>
+            Try again
+          </Link>
+        </div>
       )}
 
       {/* Product Grid */}
@@ -497,9 +485,9 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
       ) : (
         !error && (
           <div className="empty">
-            <p className="strong">No outfits match your selected filters</p>
+            <p className="strong">Nothing matches these filters yet</p>
             <p className="small muted">
-              Try adjusting your search, choosing another color code, or clearing filters.
+              Try a different search, another colour, or clear the filters.
             </p>
             <Link href="/" className="btn small ghost" style={{ marginTop: 8 }}>
               Clear Filters
@@ -508,11 +496,11 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
         )
       )}
 
-      {/* The OwanbeFit Standard (Clean 3-Step Process) */}
+      {/* The OwambeFit Standard (Clean 3-Step Process) */}
       <section className="standard-section">
         <div className="standard-header">
           <span className="hero-kicker">How It Works</span>
-          <h2>The owambeFit standard</h2>
+          <h2>The OwambeFit standard</h2>
           <p className="muted">
             High-end traditional attire rented directly between verified wardrobe owners and party guests in Lagos.
           </p>

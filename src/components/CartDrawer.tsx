@@ -365,7 +365,7 @@ export function CartDrawer() {
                     <input
                       type="text"
                       className="input small"
-                      placeholder="e.g. FIT-KEMI or OWANBEFIT"
+                      placeholder="e.g. FIT-KEMI or OWAMBEFIT"
                       value={promoInput}
                       onChange={(e) => setPromoInput(e.target.value)}
                       style={{ flex: 1, textTransform: "uppercase" }}

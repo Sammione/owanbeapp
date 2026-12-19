@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OWANBEFIT — LUXURY FASHION RENTAL DESIGN SYSTEM
+   OWAMBEFIT — LUXURY FASHION RENTAL DESIGN SYSTEM
    Bespoke, refined, editorial e-commerce aesthetic.
    Crafted with the restraint, precision, and standards of top luxury
    fashion platforms (SSENSE, Farfetch, Vestiaire, MatchesFashion).
@@ -278,10 +278,11 @@ p {
 }
 
 .brand-logo-img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
   flex-shrink: 0;
 }
 
@@ -319,7 +320,7 @@ p {
 .toplinks {
   display: none;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 .toplinks a,
@@ -343,6 +344,36 @@ p {
 .toplinks a.active {
   color: var(--ink);
   font-weight: 700;
+}
+
+/* Buttons inside the nav keep their button look */
+.toplinks a.btn {
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 12.5px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.toplinks a.btn:hover {
+  color: var(--bg);
+}
+
+.toplinks form button {
+  padding: 0;
+}
+
+.nav-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: 1px;
 }
 
 .top-actions {
@@ -467,6 +498,7 @@ p {
 }
 
 .hero-heading {
+  text-wrap: balance;
   font-family: var(--font-serif);
   font-size: clamp(34px, 4.4vw, 54px);
   line-height: 1.1;
@@ -969,7 +1001,21 @@ p {
 .photo .ph {
   position: absolute;
   inset: 0;
-  background: var(--bg-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  background:
+    radial-gradient(circle at 50% 45%, var(--accent-gold-soft) 0%, transparent 70%),
+    var(--bg-inset);
+}
+
+.photo .ph svg {
+  width: 34%;
+  height: 34%;
+  max-width: 64px;
+  max-height: 64px;
+  opacity: 0.55;
 }
 
 /* ==========================================================================
@@ -1739,6 +1785,13 @@ textarea.input {
   }
 }
 
+/* Leave room for the floating Support button so it never covers footer text */
+@media (min-width: 820px) {
+  .footer-bottom {
+    padding-right: 170px;
+  }
+}
+
 .copyright {
   font-size: 12px;
   color: var(--ink-muted);
@@ -2491,11 +2544,24 @@ input[type="number"] {
 }
 
 @media (max-width: 819px) {
+  /* On phones the button becomes a small round icon so it doesn't cover cards */
   .support-floating-btn {
-    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     right: 14px;
-    padding: 8px 14px;
-    font-size: 12px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .support-floating-btn .support-btn-text {
+    display: none;
+  }
+
+  .support-floating-btn .support-pulse-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
   }
 
   .support-panel {
@@ -2636,7 +2702,8 @@ input[type="number"] {
 
 .founder-clean-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  min-height: 56px;
   gap: 14px;
   margin-bottom: 18px;
 }
@@ -2856,3 +2923,293 @@ input[type="number"] {
 
 
 
+
+
+/* ==========================================================================
+   POLISH PASS — promo cards, filters, login, shared helpers
+   ========================================================================== */
+
+.tiny-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pill.tiny {
+  font-size: 10.5px;
+  padding: 2px 8px;
+}
+
+.section-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+}
+
+/* Home promo cards */
+.promo-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .promo-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.promo-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.promo-card:hover {
+  transform: translateY(-1px);
+}
+
+.promo-card.gold {
+  border-color: rgba(212, 175, 55, 0.35);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.09) 0%, transparent 70%), var(--bg-elevated);
+}
+
+.promo-card.gold:hover { border-color: rgba(212, 175, 55, 0.7); }
+
+.promo-card.green {
+  border-color: rgba(74, 222, 128, 0.22);
+  background: linear-gradient(135deg, rgba(22, 83, 55, 0.16) 0%, transparent 70%), var(--bg-elevated);
+}
+
+.promo-card.green:hover { border-color: rgba(74, 222, 128, 0.5); }
+
+.promo-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+}
+
+.promo-card.green .promo-icon {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.promo-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.promo-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.promo-sub {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.promo-arrow {
+  flex: none;
+  color: var(--ink-muted);
+  transition: transform 0.2s var(--ease-out), color 0.2s ease;
+}
+
+.promo-card:hover .promo-arrow {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+/* Folded secondary filters */
+.more-filters {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+}
+
+.more-filters > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease;
+}
+
+.more-filters > summary::-webkit-details-marker { display: none; }
+
+.more-filters > summary:hover,
+.more-filters[open] > summary {
+  border-color: var(--ink-secondary);
+}
+
+.more-filters-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold);
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.more-filters-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.filter-group .color-swatches-row,
+.filter-group .sub-filters-row {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.filter-group .color-label-tag {
+  margin: 0;
+}
+
+/* Login */
+.login-page h1 {
+  margin-bottom: 0;
+}
+
+.login-mode-toggle {
+  margin: 8px 0 4px;
+}
+
+.login-mode-toggle button {
+  min-height: 42px;
+  text-align: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.login-mode-toggle button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.login-venue-link {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.login-venue-link a {
+  color: var(--accent-gold);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.demo-accounts {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  padding: 14px 16px;
+}
+
+.demo-accounts > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.demo-accounts > summary::-webkit-details-marker { display: none; }
+
+.demo-accounts > summary::after {
+  content: "+";
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-left: 12px;
+}
+
+.demo-accounts[open] > summary::after { content: "−"; }
+
+.demo-accounts > summary > span:first-child { flex: 1; }
+
+.demo-accounts[open] > summary { margin-bottom: 6px; }
+
+.demo-persona {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.demo-persona .btn {
+  flex: none;
+}
+
+/* Listing cards are narrow on phones: stack the two corner badges */
+@media (max-width: 559px) {
+  .card-tag-left,
+  .card-tag-right .clean-grade-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .card-tag-right {
+    top: 34px;
+    left: 10px;
+    right: auto;
+  }
+}

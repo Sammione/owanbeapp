@@ -1,5 +1,5 @@
 /**
- * Reviews & Ratings System for OwanbeFit
+ * Reviews & Ratings System for OwambeFit
  * Renters leave star ratings after return — builds trust, surfaces quality items
  */
 

@@ -1,6 +1,7 @@
 import React from "react";
+import { Icon } from "./Icon";
 
-/** Shows an item's photo, or a fabric-pattern placeholder when there is none. */
+/** Shows an item's photo, or a branded placeholder when there is none. */
 export function Photo({
   src,
   alt,
@@ -16,7 +17,13 @@ export function Photo({
 }) {
   return (
     <div className={`photo ${className}`} style={style}>
-      {src ? <img src={src} alt={alt} loading="lazy" /> : <div className="ph" role="img" aria-label={alt} />}
+      {src ? (
+        <img src={src} alt={alt} loading="lazy" />
+      ) : (
+        <div className="ph" role="img" aria-label={`${alt} (photo coming soon)`}>
+          <Icon name="crown" stroke={1.4} />
+        </div>
+      )}
       {children}
     </div>
   );

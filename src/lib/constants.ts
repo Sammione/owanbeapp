@@ -28,7 +28,7 @@ export const CATEGORIES = [
   "Small Chops & Finger Foods",
   "Cocktails & Drinks Bar",
   "Event Ushers & Protocol",
-  // Official owambeFit Custom Souvenirs (Fulfilled by owambeFit)
+  // Official OwambeFit Custom Souvenirs (Fulfilled by OwambeFit)
   "Thermal Tumblers & Drinkware",
   "Luxury Hand Fans & Parasols",
   "Jute Totes & Ankara Gift Bags",

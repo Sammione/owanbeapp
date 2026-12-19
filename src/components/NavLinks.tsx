@@ -10,30 +10,19 @@ export function TopLinks({ signedIn, staff }: { signedIn: boolean; staff: boolea
   return (
     <nav className="toplinks" aria-label="Main">
       <Link href="/" className={on("/") ? "active" : ""}>Explore</Link>
-      <Link href="/bundles" className={on("/bundles") ? "active" : ""} style={{ color: "var(--accent-gold)", fontWeight: 600 }}>
-        ✨ Bundles (15% Off)
+      <Link href="/bundles" className={on("/bundles") ? "active" : ""}>
+        Bundles <span className="nav-badge">−15%</span>
       </Link>
       <Link href="/about" className={on("/about") ? "active" : ""}>About Us</Link>
       <Link href="/me" className={on("/me") ? "active" : ""}>My account</Link>
       {staff && <Link href="/hub" className={on("/hub") ? "active" : ""}>Hub</Link>}
-      <Link href="/list" className="btn small">List item</Link>
       <CartButton />
+      <Link href="/list" className="btn small">List an item</Link>
       {!signedIn ? (
         <Link href="/login" className={on("/login") ? "active" : ""}>Sign in</Link>
       ) : (
         <form action="/auth/signout" method="post" style={{ display: "inline-flex", margin: 0, padding: 0 }}>
-          <button
-            type="submit"
-            style={{
-              background: "none",
-              border: "none",
-              color: "var(--ink-muted)",
-              cursor: "pointer",
-              font: "inherit",
-              fontSize: "0.88rem",
-              padding: "4px 8px",
-            }}
-          >
+          <button type="submit">
             Sign out
           </button>
         </form>

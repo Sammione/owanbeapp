@@ -8,7 +8,7 @@ export const DEMO_SOUVENIRS: (Item & { hub_area: string })[] = [
     hub_area: "All Lagos Zones",
     title: "Laser-Engraved Luxury Thermal Tumblers (Pack of 50)",
     description:
-      "Official owambeFit in-house production. Double-walled 500ml vacuum-insulated matte black & gold stainless steel tumblers that keep drinks chilled for 24 hours. Custom laser-engraved on both sides with your couple/celebrant name, wedding date, monogram crest, and hashtag. Each tumbler is presented inside an executive gold-ribbon magnetic gift box with protective velvet lining.\n\n✨ Included in Package:\n• 50 Laser-Engraved 500ml Stainless Steel Tumblers\n• 50 Luxury Gold Foil Ribbon Gift Presentation Boxes\n• Free Digital 3D Visual Mockup Approved on WhatsApp Before Production\n• Fast 5-Day Production & Doorstep Lagos Venue Dispatch",
+      "Official OwambeFit in-house production. Double-walled 500ml vacuum-insulated matte black & gold stainless steel tumblers that keep drinks chilled for 24 hours. Custom laser-engraved on both sides with your couple/celebrant name, wedding date, monogram crest, and hashtag. Each tumbler is presented inside an executive gold-ribbon magnetic gift box with protective velvet lining.\n\n✨ Included in Package:\n• 50 Laser-Engraved 500ml Stainless Steel Tumblers\n• 50 Luxury Gold Foil Ribbon Gift Presentation Boxes\n• Free Digital 3D Visual Mockup Approved on WhatsApp Before Production\n• Fast 5-Day Production & Doorstep Lagos Venue Dispatch",
     category: "Thermal Tumblers & Drinkware",
     item_type: "souvenir",
     events: ["Wedding", "Birthday", "Party"],
@@ -37,7 +37,7 @@ export const DEMO_SOUVENIRS: (Item & { hub_area: string })[] = [
     hub_area: "All Lagos Zones",
     title: "Gold-Foil Silk Wooden Hand Fans & Organza Pouch Set (Pack of 100)",
     description:
-      "Official owambeFit in-house production. Hand-carved polished bamboo and lace folding hand fans with metallic golden tassels. Precision hot-stamped in gleaming gold foil calligraphy with the celebrants' names and celebration date. Keeps church, traditional wedding, and marquee guests comfortably cool while serving as a memorable keepsake.\n\n✨ Included in Package:\n• 100 Custom Gold-Stamped Wooden Hand Fans\n• 100 Sheer Shimmering Organza Drawstring Gift Bags\n• Metallic Gold Braided Hanging Tassels\n• Free Digital Typography Proof on WhatsApp",
+      "Official OwambeFit in-house production. Hand-carved polished bamboo and lace folding hand fans with metallic golden tassels. Precision hot-stamped in gleaming gold foil calligraphy with the celebrants' names and celebration date. Keeps church, traditional wedding, and marquee guests comfortably cool while serving as a memorable keepsake.\n\n✨ Included in Package:\n• 100 Custom Gold-Stamped Wooden Hand Fans\n• 100 Sheer Shimmering Organza Drawstring Gift Bags\n• Metallic Gold Braided Hanging Tassels\n• Free Digital Typography Proof on WhatsApp",
     category: "Luxury Hand Fans & Parasols",
     item_type: "souvenir",
     events: ["Wedding", "Burial", "Church", "Party"],
@@ -66,7 +66,7 @@ export const DEMO_SOUVENIRS: (Item & { hub_area: string })[] = [
     hub_area: "All Lagos Zones",
     title: "Eco-Luxury Jute Shopping Totes with Ankara Handles (Pack of 50)",
     description:
-      "Official owambeFit in-house production. Heavyweight natural organic burlap jute totes featuring reinforced colorful Nigerian Ankara wax print handles and water-resistant interior lining. Screen-printed in rich metallic gold ink with the family or wedding royal crest and personal thank-you message.\n\n✨ Included in Package:\n• 50 Heavyweight Jute Totes with Authentic Ankara Handles\n• Custom Gold Screen-Printed Monogram & Message\n• Waterproof Laminated Inner Coating for Durability\n• Ideal for Packing Other Event Souvenirs & Hampers",
+      "Official OwambeFit in-house production. Heavyweight natural organic burlap jute totes featuring reinforced colorful Nigerian Ankara wax print handles and water-resistant interior lining. Screen-printed in rich metallic gold ink with the family or wedding royal crest and personal thank-you message.\n\n✨ Included in Package:\n• 50 Heavyweight Jute Totes with Authentic Ankara Handles\n• Custom Gold Screen-Printed Monogram & Message\n• Waterproof Laminated Inner Coating for Durability\n• Ideal for Packing Other Event Souvenirs & Hampers",
     category: "Jute Totes & Ankara Gift Bags",
     item_type: "souvenir",
     events: ["Wedding", "Burial", "Birthday", "Party"],

@@ -39,7 +39,7 @@ export function ItemCard({
         ) : isSouvenir ? (
           <div className="card-tag-right">
             <span className="clean-grade-tag" style={{ background: "linear-gradient(135deg, #967022 0%, #D4AF37 100%)", color: "#000", fontWeight: 700 }}>
-              By owambeFit
+              By OwambeFit
             </span>
           </div>
         ) : item.grade ? (
