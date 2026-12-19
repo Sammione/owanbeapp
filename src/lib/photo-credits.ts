@@ -1,7 +1,8 @@
 /**
- * Real photographs used for the site's marketing imagery (hero, category tiles, bundle examples).
+ * Real photographs used for the site's marketing imagery (hero, category tiles, bundle examples,
+ * sample listings and souvenir examples).
  * All come from Wikimedia Commons under free licences. CC BY and CC BY-SA require credit,
- * which is given on /credits. Listing photos must come from vendors, not from here.
+ * which is given on /credits. Real vendor listings must use the vendor's own photos.
  */
 export type PhotoCredit = {
   file: string;
@@ -16,7 +17,7 @@ export type PhotoCredit = {
 export const PHOTO_CREDITS: PhotoCredit[] = [
   {
     file: "/images/real/venue-anambra-aisle.jpg",
-    usedFor: "Hero: The Venue",
+    usedFor: "Hero: The Venue · Sample venue listings",
     title: "Wedding Decoration in Anambra state, Nigeria",
     author: "Solomoral",
     license: "CC0",
@@ -43,7 +44,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     file: "/images/real/tile-banquet-hall.jpg",
-    usedFor: "Category tile: Halls & Venues",
+    usedFor: "Category tile: Halls & Venues · Sample venue listings",
     title: "Elegant banquet setup for wedding reception with beautifully arranged tables in soft lighting",
     author: "Shixart1985",
     license: "CC BY 2.0",
@@ -70,7 +71,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     file: "/images/real/tile-wedding-canopies.jpg",
-    usedFor: "Category tile: Event Equipment",
+    usedFor: "Category tile: Event Equipment · Sample venue listings",
     title: "Wedding Ceremony in Anambra state",
     author: "Flyingstonhare",
     license: "CC BY-SA 4.0",
@@ -79,7 +80,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     file: "/images/real/tile-igbo-hand-fans.jpg",
-    usedFor: "Category tile: Custom Souvenirs",
+    usedFor: "Category tile: Custom Souvenirs · Listing: hand fan pack (illustrative)",
     title: "Traditional Igbo hand fan",
     author: "Anumodu favour Amarachi",
     license: "CC BY-SA 4.0",
@@ -157,5 +158,59 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     source: "https://commons.wikimedia.org/wiki/File%3ALoafer_shoes_for_men.jpg",
+  },
+  {
+    file: "/images/real/souvenir-white-tumbler.jpg",
+    usedFor: "Listing: thermal tumbler pack (illustrative)",
+    title: "16oz travel mug",
+    author: "Corn cheese",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File%3A16oz_travel_mug.jpg",
+  },
+  {
+    file: "/images/real/souvenir-ankara-bag.jpg",
+    usedFor: "Listing: Ankara tote pack (illustrative)",
+    title: "Ankara bag",
+    author: "Shaddyclark",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File%3AAnkara_bag.jpg",
+  },
+  {
+    file: "/images/real/venue-abuja-reception-tables.jpg",
+    usedFor: "Sample venue listings (illustrative)",
+    title: "Wedding reception in Abuja 04",
+    author: "Abdulazeez Taufeeq",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File%3AWedding_reception_in_Abuja_04.jpg",
+  },
+  {
+    file: "/images/real/venue-abuja-reception-canopy.jpg",
+    usedFor: "Sample venue listings (illustrative)",
+    title: "Wedding reception in Abuja 01",
+    author: "Abdulazeez Taufeeq",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File%3AWedding_reception_in_Abuja_01.jpg",
+  },
+  {
+    file: "/images/real/venue-abuja-reception-lawn.jpg",
+    usedFor: "Sample venue listings (illustrative)",
+    title: "Wedding reception in Abuja 06",
+    author: "Abdulazeez Taufeeq",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File%3AWedding_reception_in_Abuja_06.jpg",
+  },
+  {
+    file: "/images/real/venue-decorated-entrance.jpg",
+    usedFor: "Sample venue listings (illustrative)",
+    title: "Wedding Decoration of a Banquet Hall",
+    author: "Sumasa",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File%3AWedding_Decoration_of_a_Banquet_Hall.jpg",
   },
 ];

@@ -3,6 +3,7 @@ import { Photo } from "./Photo";
 import { naira } from "@/lib/format";
 import { isVenueCategory, isServiceCategory, isSouvenirCategory } from "@/lib/constants";
 import type { Item } from "@/lib/types";
+import { isSampleListing } from "@/lib/demo-venues";
 
 export function ItemCard({
   item,
@@ -30,7 +31,11 @@ export function ItemCard({
           </div>
         )}
 
-        {isVenue ? (
+        {isSampleListing(item.id) ? (
+          <div className="card-tag-right">
+            <span className="clean-grade-tag sample-tag">Sample listing</span>
+          </div>
+        ) : isVenue ? (
           <div className="card-tag-right">
             <span className="clean-grade-tag" style={{ background: "rgba(22, 83, 55, 0.9)", color: "#fff" }}>
               Verified Venue
@@ -56,10 +61,6 @@ export function ItemCard({
           <div className="card-category">
             {item.category ?? "Owambe Look"}
           </div>
-          <span style={{ fontSize: "0.78rem", color: "#F5A524", fontWeight: 700, display: "flex", alignItems: "center", gap: 3 }}>
-            <span>★</span>
-            <span style={{ color: "var(--ink)" }}>4.9</span>
-          </span>
         </div>
 
         <h3 className="card-title">{item.title}</h3>

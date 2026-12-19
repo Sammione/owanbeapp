@@ -8,7 +8,7 @@ export const DEMO_VENUES: (Item & { hub_area: string })[] = [
     hub_area: "Egbeda",
     title: "The Grand Oasis Event & Banquet Center (Egbeda)",
     description:
-      "Prestigious fully air-conditioned grand marquee banquet center along Egbeda-Idimu Road. Features soaring draped white chiffon ceilings, glowing crystal chandeliers, polished dance floor, 250kVA soundproof generator (diesel included for 8 hours), secured parking for 80+ vehicles with uniformed bouncers, and an en-suite VIP bridal changing suite with Hollywood vanity mirrors.\n\n📍 Address: Plot 18, Egbeda-Idimu Road, Opposite Zenith Bank, Egbeda, Lagos\n📞 Manager WhatsApp: 080 3322 1100\n✨ Amenities: Full Central AC Chillers, Heavy Duty Standby Gen, Secured Parking (80+ Cars), VIP Bridal Dressing Suite, In-house Bouncers",
+      "Prestigious fully air-conditioned grand marquee banquet center along Egbeda-Idimu Road. Features soaring draped white chiffon ceilings, glowing crystal chandeliers, polished dance floor, 250kVA soundproof generator (diesel included for 8 hours), secured parking for 80+ vehicles with uniformed bouncers, and an en-suite VIP bridal changing suite with Hollywood vanity mirrors.\n\n ✨ Amenities: Full Central AC Chillers, Heavy Duty Standby Gen, Secured Parking (80+ Cars), VIP Bridal Dressing Suite, In-house Bouncers",
     category: "Event Halls & Marquees",
     item_type: "venue",
     events: ["Wedding", "Birthday", "Party"],
@@ -25,11 +25,10 @@ export const DEMO_VENUES: (Item & { hub_area: string })[] = [
     grade: "A",
     quality: "premium",
     photos: [
-      "/images/hall_grand_marquee.jpg",
-      "/images/hall_banquet_ballroom.jpg",
-      "/images/hall_exterior_parking.jpg",
-      "/images/hall_bridal_suite.jpg",
-      "/images/hall_garden_marquee.jpg",
+      "/images/real/tile-banquet-hall.jpg",
+      "/images/real/venue-decorated-entrance.jpg",
+      "/images/real/venue-abuja-reception-tables.jpg",
+      "/images/real/venue-anambra-aisle.jpg",
     ],
     rejection_reason: null,
     cleaned_at: null,
@@ -43,7 +42,7 @@ export const DEMO_VENUES: (Item & { hub_area: string })[] = [
     hub_area: "Ikotun",
     title: "The Imperial Crystal Ballroom & Event Center (Ikotun)",
     description:
-      "Ultra-modern luxury event ballroom in central Ikotun. Engineered with acoustic sound absorption, ambient architectural purple and gold mood lighting, polished porcelain flooring, elevated performance stage, 10 standing 5HP AC units, and dedicated caterer prep kitchen.\n\n📍 Address: 44 Ikotun-Idimu Road, Near Ikotun Roundabout, Lagos\n📞 Manager WhatsApp: 080 3322 1101\n✨ Amenities: Full Central AC Chillers, Heavy Duty Standby Gen, Secured Parking (60+ Cars), Elevated Stage, Catering Prep Scullery",
+      "Ultra-modern luxury event ballroom in central Ikotun. Engineered with acoustic sound absorption, ambient architectural purple and gold mood lighting, polished porcelain flooring, elevated performance stage, 10 standing 5HP AC units, and dedicated caterer prep kitchen.\n\n ✨ Amenities: Full Central AC Chillers, Heavy Duty Standby Gen, Secured Parking (60+ Cars), Elevated Stage, Catering Prep Scullery",
     category: "Event Halls & Marquees",
     item_type: "venue",
     events: ["Wedding", "Church", "Party"],
@@ -60,10 +59,10 @@ export const DEMO_VENUES: (Item & { hub_area: string })[] = [
     grade: "A",
     quality: "premium",
     photos: [
-      "/images/hall_banquet_ballroom.jpg",
-      "/images/hall_grand_marquee.jpg",
-      "/images/hall_exterior_parking.jpg",
-      "/images/hall_bridal_suite.jpg",
+      "/images/real/venue-anambra-aisle.jpg",
+      "/images/real/tile-banquet-hall.jpg",
+      "/images/real/venue-decorated-entrance.jpg",
+      "/images/real/venue-abuja-reception-canopy.jpg",
     ],
     rejection_reason: null,
     cleaned_at: null,
@@ -77,7 +76,7 @@ export const DEMO_VENUES: (Item & { hub_area: string })[] = [
     hub_area: "Igando",
     title: "Emerald Palms Garden Marquee & Pavilion (Igando)",
     description:
-      "Scenic tropical outdoor garden venue and clear-top marquee pavilion in Igando. Ideal for sunset wedding receptions, milestone birthdays, and stylish open-air celebrations. Includes romantic fairy light canopy, illuminated walkways, standby generator, and private security perimeter.\n\n📍 Address: LASU-Iba Expressway, Igando, Lagos\n📞 Manager WhatsApp: 080 3322 1102\n✨ Amenities: Clear-Top Marquee, Fairy Lighting, Standby Gen, 50-Car Parking, Uniformed Security",
+      "Scenic tropical outdoor garden venue and clear-top marquee pavilion in Igando. Ideal for sunset wedding receptions, milestone birthdays, and stylish open-air celebrations. Includes romantic fairy light canopy, illuminated walkways, standby generator, and private security perimeter.\n\n ✨ Amenities: Clear-Top Marquee, Fairy Lighting, Standby Gen, 50-Car Parking, Uniformed Security",
     category: "Garden & Outdoor Venues",
     item_type: "venue",
     events: ["Wedding", "Birthday", "Party"],
@@ -94,10 +93,10 @@ export const DEMO_VENUES: (Item & { hub_area: string })[] = [
     grade: "A",
     quality: "premium",
     photos: [
-      "/images/hall_garden_marquee.jpg",
-      "/images/hall_exterior_parking.jpg",
-      "/images/hall_bridal_suite.jpg",
-      "/images/hall_grand_marquee.jpg",
+      "/images/real/venue-abuja-reception-tables.jpg",
+      "/images/real/tile-wedding-canopies.jpg",
+      "/images/real/venue-abuja-reception-lawn.jpg",
+      "/images/real/venue-anambra-aisle.jpg",
     ],
     rejection_reason: null,
     cleaned_at: null,
@@ -105,3 +104,7 @@ export const DEMO_VENUES: (Item & { hub_area: string })[] = [
     created_at: new Date().toISOString(),
   },
 ];
+
+/** The built-in venues above are samples that show how venue listings look; they are not real halls. */
+export const SAMPLE_LISTING_IDS = new Set(DEMO_VENUES.map((v) => v.id));
+export const isSampleListing = (id: string) => SAMPLE_LISTING_IDS.has(id);

@@ -4154,3 +4154,11 @@ input[type="number"] {
 .credit-row .small a {
   color: var(--accent-gold);
 }
+
+/* Badge for built-in sample listings */
+.clean-grade-tag.sample-tag {
+  background: rgba(21, 17, 42, 0.85);
+  color: var(--brand-gold-light);
+  border: 1px dashed rgba(245, 165, 36, 0.7);
+  backdrop-filter: blur(6px);
+}

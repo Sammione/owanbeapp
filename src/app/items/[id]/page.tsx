@@ -43,7 +43,7 @@ export default async function ItemPage({
 
   const [{ data: owner }, { data: hub }, { data: busy }, saved] = await Promise.all([
     demoVenue
-      ? Promise.resolve({ data: { first_name: "Verified Venue Partner", area: demoVenue.hub_area } })
+      ? Promise.resolve({ data: { first_name: "Sample venue", area: demoVenue.hub_area } })
       : demoSouvenir
       ? Promise.resolve({ data: { first_name: "OwambeFit In-House Production", area: "All Lagos Zones" } })
       : supabase.from("owner_public").select("first_name,area").eq("id", item.owner_id).maybeSingle(),
@@ -133,6 +133,18 @@ export default async function ItemPage({
               {item.title}
             </h1>
 
+            {demoVenue && (
+              <p className="notice warn" role="note">
+                <strong>Sample listing.</strong> This shows how venue listings look on OwambeFit. It is not a real hall,
+                and the photos are illustrative. Chat with us on WhatsApp and we&rsquo;ll match you with a real venue.
+              </p>
+            )}
+            {demoSouvenir && (
+              <p className="tiny muted" role="note" style={{ margin: 0 }}>
+                Illustrative photo. Your order is produced and branded to your approved design.
+              </p>
+            )}
+
             {/* Price Banner */}
             <div className="item-price-banner">
               <span className="price-naira">{naira(item.price)}</span>
@@ -151,7 +163,7 @@ export default async function ItemPage({
             <div className="stack" style={{ flex: 1 }}>
               <div className="row g6" style={{ alignItems: "center" }}>
                 <strong className="small">
-                  {isOwner ? "Your Listing (Private Wardrobe)" : "Verified OwambeFit Partner · Lagos"}
+                  {isOwner ? "Your Listing (Private Wardrobe)" : demoVenue ? "Sample venue · Lagos" : "Verified OwambeFit Partner · Lagos"}
                 </strong>
               </div>
               <span className="muted tiny">
