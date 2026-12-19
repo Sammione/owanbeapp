@@ -129,6 +129,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <div className="footer-col">
                   <h4>Platform & Story</h4>
                   <Link href="/about">About Us & Founders</Link>
+                  <Link href="/credits">Photo credits</Link>
                   <p className="small muted">Hub Quality & Hygiene Audit</p>
                   <p className="small muted">Heavy-Duty Van Delivery</p>
                   <p className="small muted">Paystack Escrow Protection</p>

@@ -89,53 +89,54 @@ export function checkCartBundleEligibility(cartCategories: string[]): {
   };
 }
 
-// Curated Showcase Bundles for the Bundle Builder Page
+// Curated Showcase Bundles for the Bundle Builder Page.
+// Photos are real (Wikimedia Commons, credited on /credits); names and colours match the photos.
 export const CURATED_BUNDLES: CuratedBundlePreset[] = [
   {
     id: "bundle-royal-emerald",
-    title: "The Royal Emerald Matron Look",
-    subtitle: "Emerald George & Blouse + Champagne Gold Pleated Auto-Gele + Coral Choker + Bridal Crystal Pumps",
+    title: "The Royal Coral Matron Look",
+    subtitle: "Red George Wrapper & Lace Blouse + White Pleated Gele + Coral Bead Necklace Set + Red Point-Toe Heels",
     gender: "women",
     event: "Wedding / Aso-ebi",
     tag: "Most Popular Women's Bundle",
     items: {
       attire: {
         id: "attire-emerald",
-        title: "Royal Emerald Green George & Blouse Set",
+        title: "Red George Wrapper & White Lace Blouse Set",
         category: "Aso-ebi / lace",
         price: 18000,
         deposit: 20000,
-        photos: [], // TODO: add a real product photo
+        photos: ["/images/real/bundle-red-george-wrapper.jpg"],
         size_label: "L (Bust 38-40″)",
         slot: "attire",
       },
       gele: {
         id: "gele-champagne",
-        title: "Champagne Gold Pleated Auto-Gele & Bridal Fan",
+        title: "White Pleated Auto-Gele",
         category: "Gele",
         price: 10000,
         deposit: 8000,
-        photos: [], // TODO: add a real product photo
+        photos: ["/images/real/bundle-white-gele.jpg"],
         size_label: "Adjustable Velcro",
         slot: "gele",
       },
       beads: {
         id: "beads-coral",
-        title: "Benin Royal Coral Bead Collar & Earring Set",
+        title: "Royal Coral Bead Necklace Set",
         category: "Beads & jewelry",
         price: 15000,
         deposit: 15000,
-        photos: [], // TODO: add a real product photo
+        photos: ["/images/real/bundle-coral-necklace-set.jpg"],
         size_label: "Multi-strand Princess Length",
         slot: "beads",
       },
       shoes: {
         id: "shoes-bridal",
-        title: "Crystal Embellished Ivory Satin Bridal Pumps",
+        title: "Red Point-Toe Stiletto Heels",
         category: "Shoes & Footwear",
         price: 18000,
         deposit: 25000,
-        photos: ["/images/shoes_bridal_heels.jpg"],
+        photos: ["/images/real/bundle-red-heels.jpg"],
         size_label: "EU 38 (UK 5)",
         slot: "shoes",
       },
@@ -143,49 +144,49 @@ export const CURATED_BUNDLES: CuratedBundlePreset[] = [
   },
   {
     id: "bundle-regal-navy-agbada",
-    title: "The Regal Navy Groom & Chief Ensemble",
-    subtitle: "Midnight Navy 3-Piece Velvet Agbada + Hand-stitched Velvet Fila + Royal Navy Velvet Tassel Loafers + Regal Coral Neckpiece",
+    title: "The Regal Sky-Blue Agbada Ensemble",
+    subtitle: "Sky-Blue 3-Piece Agbada + Embroidered Velvet Fila + Coral Bead Necklace & Bracelet + Tan Leather Loafers",
     gender: "men",
     event: "Wedding / Coronation",
     tag: "High-Caliber Men's Bundle",
     items: {
       attire: {
         id: "attire-agbada-navy",
-        title: "Midnight Navy 3-Piece Velvet Agbada Set",
+        title: "Sky-Blue 3-Piece Agbada Set",
         category: "Agbada",
         price: 25000,
         deposit: 25000,
-        photos: [], // TODO: add a real product photo
+        photos: ["/images/real/bundle-sky-blue-agbada.jpg"],
         size_label: "XL (Chest 44-46″)",
         slot: "attire",
       },
       gele: {
         id: "cap-velvet-fila",
-        title: "Embroidered Gold Crest Velvet Fila Cap",
+        title: "Embroidered Gold Velvet Fila Cap",
         category: "Gele",
         price: 6000,
         deposit: 5000,
-        photos: [], // TODO: add a real product photo
+        photos: ["/images/real/bundle-velvet-fila-caps.jpg"],
         size_label: "Size 22.5″",
         slot: "gele",
       },
       beads: {
         id: "beads-chief-coral",
-        title: "Heavy Benin Chieftaincy Coral Bead Rope & Bracelet",
+        title: "Coral Bead Necklace & Bracelet",
         category: "Beads & jewelry",
         price: 12000,
         deposit: 15000,
-        photos: [], // TODO: add a real product photo
+        photos: ["/images/real/bundle-coral-necklace-bracelet.jpg"],
         size_label: "Heavy Gauge Coral",
         slot: "beads",
       },
       shoes: {
         id: "shoes-navy-loafers",
-        title: "Royal Navy Velvet Loafers with Gold Tassel",
+        title: "Tan Leather Loafers",
         category: "Shoes & Footwear",
         price: 22000,
         deposit: 25000,
-        photos: ["/images/shoes_velvet_loafers.jpg"],
+        photos: ["/images/real/bundle-brown-loafers.jpg"],
         size_label: "EU 44 (UK 10)",
         slot: "shoes",
       },

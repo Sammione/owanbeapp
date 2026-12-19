@@ -241,15 +241,15 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
 
           <div className="brand-hero-collage" aria-label="The look, the venue and the feast">
             <figure className="collage-tile venue">
-              <img src="/images/hall_grand_marquee.jpg" alt="A decorated wedding marquee with chandeliers" loading="eager" />
+              <img src="/images/real/venue-anambra-aisle.jpg" alt="A flower-decorated wedding aisle in Anambra State" loading="eager" />
               <figcaption>The Venue</figcaption>
             </figure>
             <figure className="collage-tile look">
-              <img src="/images/shoes_velvet_loafers.jpg" alt="Navy velvet loafers beside agbada fabric" loading="eager" />
+              <img src="/images/real/look-yoruba-couple-aso-oke.jpg" alt="A Yoruba bride and groom in matching blue aso-oke with gele and fila" loading="eager" />
               <figcaption>The Look</figcaption>
             </figure>
             <figure className="collage-tile feast">
-              <img src="/images/service_jollof_feast.jpg" alt="A party buffet of jollof rice and small chops" loading="eager" />
+              <img src="/images/real/feast-party-jollof.jpg" alt="A tray of smoky party jollof rice" loading="eager" />
               <figcaption>The Feast</figcaption>
             </figure>
           </div>

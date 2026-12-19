@@ -5,73 +5,19 @@ import { Photo } from "@/components/Photo";
 import { Icon } from "@/components/Icon";
 import { useCart } from "@/context/CartContext";
 import { naira } from "@/lib/format";
-import { calculateBundlePricing, type BundleItem } from "@/lib/bundles";
+import { calculateBundlePricing, CURATED_BUNDLES, type BundleItem } from "@/lib/bundles";
 
 // Curated complementary accessory pairings
 const COMPLEMENTARY_ITEMS: Record<string, BundleItem[]> = {
   women: [
-    {
-      id: "gele-champagne-auto",
-      title: "Champagne Gold Pleated Auto-Gele & Bridal Fan",
-      category: "Gele",
-      price: 10000,
-      deposit: 8000,
-      photos: [], // TODO: add a real product photo
-      size_label: "Pre-tied Velcro",
-      slot: "gele",
-    },
-    {
-      id: "beads-benin-coral-collar",
-      title: "Benin Royal Coral Bead Collar & Earring Set",
-      category: "Beads & jewelry",
-      price: 15000,
-      deposit: 15000,
-      photos: [], // TODO: add a real product photo
-      size_label: "Multi-tier Collar",
-      slot: "beads",
-    },
-    {
-      id: "shoes-ivory-bridal-pumps",
-      title: "Crystal Embellished Ivory Satin Bridal Pumps",
-      category: "Shoes & Footwear",
-      price: 18000,
-      deposit: 25000,
-      photos: ["/images/shoes_bridal_heels.jpg"],
-      size_label: "EU 38 (UK 5)",
-      slot: "shoes",
-    },
+    { ...CURATED_BUNDLES[0].items.gele, id: "gele-champagne-auto" },
+    { ...CURATED_BUNDLES[0].items.beads, id: "beads-benin-coral-collar" },
+    { ...CURATED_BUNDLES[0].items.shoes, id: "shoes-ivory-bridal-pumps" },
   ],
   men: [
-    {
-      id: "cap-velvet-fila-crest",
-      title: "Embroidered Gold Crest Velvet Fila Cap",
-      category: "Gele",
-      price: 6000,
-      deposit: 5000,
-      photos: [], // TODO: add a real product photo
-      size_label: "Size 22.5″",
-      slot: "gele",
-    },
-    {
-      id: "beads-chieftaincy-rope",
-      title: "Heavy Benin Chieftaincy Coral Bead Rope & Bracelet",
-      category: "Beads & jewelry",
-      price: 12000,
-      deposit: 15000,
-      photos: [], // TODO: add a real product photo
-      size_label: "Heavy Gauge",
-      slot: "beads",
-    },
-    {
-      id: "shoes-navy-velvet-loafers",
-      title: "Royal Navy Velvet Loafers with Gold Tassel",
-      category: "Shoes & Footwear",
-      price: 22000,
-      deposit: 25000,
-      photos: ["/images/shoes_velvet_loafers.jpg"],
-      size_label: "EU 44 (UK 10)",
-      slot: "shoes",
-    },
+    { ...CURATED_BUNDLES[1].items.gele, id: "cap-velvet-fila-crest" },
+    { ...CURATED_BUNDLES[1].items.beads, id: "beads-chieftaincy-rope" },
+    { ...CURATED_BUNDLES[1].items.shoes, id: "shoes-navy-velvet-loafers" },
   ],
 };
 

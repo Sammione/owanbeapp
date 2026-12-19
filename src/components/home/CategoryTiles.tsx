@@ -2,11 +2,11 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 
 const TILES = [
-  { pillar: "venues", title: "Halls & Venues", sub: "Marquees, ballrooms & gardens", img: "/images/hall_garden_marquee.jpg", feature: true },
-  { pillar: "fashion", title: "Attire & Footwear", sub: "Aso-ebi, agbada, gele & shoes", img: "/images/shoes_bridal_heels.jpg" },
-  { pillar: "services", title: "Catering", sub: "Party jollof & small chops", img: "/images/equipment_chafing_dishes.jpg" },
-  { pillar: "equipment", title: "Event Equipment", sub: "Coolers, pots & canopies", img: "/images/equipment_cooler_150l.jpg" },
-  { pillar: "souvenirs", title: "Custom Souvenirs", sub: "Made in-house by OwambeFit", img: "/images/souvenir_tumbler.jpg" },
+  { pillar: "venues", title: "Halls & Venues", sub: "Marquees, ballrooms & gardens", img: "/images/real/tile-banquet-hall.jpg", feature: true },
+  { pillar: "fashion", title: "Attire & Footwear", sub: "Aso-ebi, agbada, gele & coral beads", img: "/images/real/tile-benin-bride-coral.jpg" },
+  { pillar: "services", title: "Catering", sub: "Party jollof & small chops", img: "/images/real/tile-small-chops.jpg" },
+  { pillar: "equipment", title: "Event Equipment", sub: "Canopies, chairs, coolers & pots", img: "/images/real/tile-wedding-canopies.jpg" },
+  { pillar: "souvenirs", title: "Custom Souvenirs", sub: "Hand fans, gifts & more, made in-house", img: "/images/real/tile-igbo-hand-fans.jpg" },
 ];
 
 /** Large photo tiles for each part of the marketplace. */

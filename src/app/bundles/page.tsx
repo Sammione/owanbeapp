@@ -107,7 +107,7 @@ export default function BundlesPage() {
             { key: "attire", label: "1. Traditional Attire", item: activePreset.items.attire },
             { key: "gele", label: activePreset.gender === "women" ? "2. Auto-Gele & Headtie" : "2. Embroidered Velvet Fila", item: activePreset.items.gele },
             { key: "beads", label: "3. Royal Coral Beads & Jewelry", item: activePreset.items.beads },
-            { key: "shoes", label: "4. Designer Footwear & Heels", item: activePreset.items.shoes },
+            { key: "shoes", label: activePreset.gender === "women" ? "4. Heels & Footwear" : "4. Loafers & Footwear", item: activePreset.items.shoes },
           ].map(({ key, label, item }) => {
             const isChecked = selectedSlots[key];
             return (
