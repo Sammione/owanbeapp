@@ -166,7 +166,7 @@ function HallLoginInner() {
       <div
         className="box"
         style={{
-          background: "linear-gradient(135deg, rgba(22, 83, 55, 0.12) 0%, rgba(212, 175, 55, 0.08) 100%)",
+          background: "linear-gradient(135deg, rgba(22, 83, 55, 0.12) 0%, rgba(245, 165, 36, 0.08) 100%)",
           borderColor: "rgba(22, 83, 55, 0.35)",
           marginBottom: 20,
           padding: 16,

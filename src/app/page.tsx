@@ -15,6 +15,9 @@ import {
 } from "@/lib/constants";
 import { DEMO_VENUES } from "@/lib/demo-venues";
 import { DEMO_SOUVENIRS } from "@/lib/demo-souvenirs";
+import { BeadDivider } from "@/components/home/BeadDivider";
+import { EventRibbon } from "@/components/home/EventRibbon";
+import { CategoryTiles } from "@/components/home/CategoryTiles";
 
 type SP = Promise<{
   q?: string;
@@ -156,7 +159,6 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
   // The page still works from built-in demo listings when the database can't be reached,
   // so only tell shoppers about the failure when there is nothing at all to show.
   if (error) console.warn("[home] could not load items from Supabase, showing demo listings only:", error.message);
-  const heroFeaturedItem = items.find((it) => it.photos && it.photos.length > 0) ?? items[0];
 
   let activeCategoryLinks: { name: string; query: string }[] = [];
   if (pillar === "venues") {
@@ -201,70 +203,75 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
 
   return (
     <div className="container">
-      {/* Clean Editorial Hero */}
+      {/* Brand hero: indigo stage with beadwork texture and a Look / Venue / Feast collage */}
       {!isFiltered && (
-        <section className="clean-hero">
-          <div className="hero-text-block">
-            <span className="hero-kicker">Lagos One-Stop Event Marketplace</span>
+        <section className="brand-hero">
+          <img src="/logo-mark.png" alt="" className="brand-hero-crest" aria-hidden="true" />
 
-            <h1 className="hero-heading">
-              Rent the Look, the Venue <br />
-              <em>& the Feast for your Owambe.</em>
+          <div className="brand-hero-text">
+            <span className="brand-hero-kicker">
+              <span className="kicker-bead" aria-hidden="true" />
+              Lagos’ one-stop owambe marketplace
+            </span>
+
+            <h1 className="brand-hero-heading">
+              Rent the Look, the Venue &amp; the Feast for your{" "}
+              <span className="gold-text">Owambe.</span>
             </h1>
 
-            <p className="hero-body">
-              Everything for your Lagos celebration in one verified place. Book luxury Marquees &amp; Banquet Halls, rent bespoke Aso-ebi, Agbada, and designer footwear, plus heavy-duty beverage coolers, cast-iron pots, and verified party caterers across Ikotun, Egbeda, and Igando.
+            <p className="brand-hero-body">
+              Book halls and marquees, rent aso-ebi, agbada and designer shoes, and hire coolers, pots and caterers, all verified and all in one place, across Ikotun, Egbeda and Igando.
             </p>
 
-            <div className="hero-actions">
-              <a href="#catalog" className="btn">
-                Browse Event Essentials
+            <div className="brand-hero-actions">
+              <a href="#catalog" className="btn gold">
+                Start planning <Icon name="arrow" size={16} stroke={2.2} />
               </a>
-              <Link href="/list" className="btn ghost">
-                List Attire, Equipment or Services
+              <Link href="/list" className="btn on-brand-ghost">
+                List your items
               </Link>
             </div>
 
-            <div className="hero-trust-bar">
-              <div className="hero-trust-item">
-                <Icon name="shield" size={15} stroke={2} />
-                <span>Hub Inspected</span>
-              </div>
-              <div className="hero-trust-item">
-                <Icon name="truck" size={15} stroke={2} />
-                <span>Van &amp; Bike Logistics</span>
-              </div>
-              <div className="hero-trust-item">
-                <Icon name="lock" size={15} stroke={2} />
-                <span>Paystack Escrow Protection</span>
-              </div>
-              <div className="hero-trust-item">
-                <Icon name="check" size={15} stroke={2.2} />
-                <span>Confidential Transactions</span>
-              </div>
+            <div className="brand-hero-trust">
+              <span><Icon name="shield" size={15} stroke={2} /> Hub inspected</span>
+              <span><Icon name="lock" size={15} stroke={2} /> Paystack escrow</span>
+              <span><Icon name="truck" size={15} stroke={2} /> Van &amp; bike delivery</span>
             </div>
           </div>
 
-          {/* Hero Editorial Visual */}
-          {heroFeaturedItem && (
-            <div className="hero-image-wrap">
-              <img
-                src={heroFeaturedItem.photos[0]}
-                alt={heroFeaturedItem.title}
-                loading="eager"
-              />
-              <div className="hero-image-caption">
-                <span className="hic-title">{heroFeaturedItem.title}</span>
-                <span className="hic-price">From ₦{heroFeaturedItem.price.toLocaleString()}</span>
-              </div>
-            </div>
-          )}
+          <div className="brand-hero-collage" aria-label="The look, the venue and the feast">
+            <figure className="collage-tile venue">
+              <img src="/images/hall_grand_marquee.jpg" alt="A decorated wedding marquee with chandeliers" loading="eager" />
+              <figcaption>The Venue</figcaption>
+            </figure>
+            <figure className="collage-tile look">
+              <img src="/images/shoes_velvet_loafers.jpg" alt="Navy velvet loafers beside agbada fabric" loading="eager" />
+              <figcaption>The Look</figcaption>
+            </figure>
+            <figure className="collage-tile feast">
+              <img src="/images/service_jollof_feast.jpg" alt="A party buffet of jollof rice and small chops" loading="eager" />
+              <figcaption>The Feast</figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
+
+      {!isFiltered && <EventRibbon />}
+
+      {/* Shop by part of the celebration */}
+      {!isFiltered && (
+        <section className="tiles-section reveal">
+          <div className="section-head">
+            <span className="hero-kicker">Everything for the big day</span>
+            <h2>What are you planning?</h2>
+          </div>
+          <CategoryTiles />
         </section>
       )}
 
       {/* Feature Highlights: Bundle Builder & Referral Program */}
       {!isFiltered && (
-        <section className="promo-row">
+        <section className="promo-row reveal">
           <Link href="/bundles" className="promo-card gold">
             <span className="promo-icon"><Icon name="sparkle" size={20} stroke={1.8} /></span>
             <span className="promo-text">
@@ -496,8 +503,10 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
         )
       )}
 
+      <BeadDivider />
+
       {/* The OwambeFit Standard (Clean 3-Step Process) */}
-      <section className="standard-section">
+      <section className="standard-section reveal">
         <div className="standard-header">
           <span className="hero-kicker">How It Works</span>
           <h2>The OwambeFit standard</h2>
@@ -534,16 +543,20 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
       </section>
 
       {/* Wardrobe Owner Callout */}
-      <section className="owner-banner">
+      <section className="owner-banner brand-panel reveal">
         <div>
-          <h2>Monetize your wardrobe</h2>
+          <span className="brand-hero-kicker">
+            <span className="kicker-bead" aria-hidden="true" />
+            For wardrobe owners &amp; vendors
+          </span>
+          <h2>Your wardrobe can <span className="gold-text">earn for you.</span></h2>
           <p>
             Have bespoke lace or velvet Agbadas hanging unworn? Earn 70% of every rental while partner tailor hubs handle intake, storage, dry cleaning, and handovers.
           </p>
         </div>
 
-        <Link href="/list" className="btn">
-          List an Outfit (Earn 70%)
+        <Link href="/list" className="btn gold">
+          List an outfit (earn 70%) <Icon name="arrow" size={16} stroke={2.2} />
         </Link>
       </section>
     </div>

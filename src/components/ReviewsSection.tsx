@@ -79,7 +79,7 @@ export function ReviewsSection({
             <div style={{ fontSize: "2.4rem", fontWeight: 800, lineHeight: 1, color: "var(--ink)" }}>
               {summary.averageRating.toFixed(1)}
             </div>
-            <div style={{ color: "#D4AF37", fontSize: "1.1rem", margin: "4px 0" }}>
+            <div style={{ color: "#F5A524", fontSize: "1.1rem", margin: "4px 0" }}>
               {"★".repeat(Math.round(summary.averageRating))}
               {"☆".repeat(5 - Math.round(summary.averageRating))}
             </div>
@@ -101,7 +101,7 @@ export function ReviewsSection({
                       style={{
                         width: `${pct}%`,
                         height: "100%",
-                        background: "#D4AF37",
+                        background: "#F5A524",
                         borderRadius: 3,
                         transition: "width 0.4s ease",
                       }}
@@ -162,7 +162,7 @@ export function ReviewsSection({
                     )}
                   </div>
                   <div className="row g8" style={{ alignItems: "center", marginTop: 2 }}>
-                    <span style={{ color: "#D4AF37", fontSize: "0.95rem" }}>
+                    <span style={{ color: "#F5A524", fontSize: "0.95rem" }}>
                       {"★".repeat(rev.rating)}
                       {"☆".repeat(5 - rev.rating)}
                     </span>

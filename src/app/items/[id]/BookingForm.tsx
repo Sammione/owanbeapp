@@ -158,10 +158,10 @@ export function BookingForm({
       </div>
 
       {isSouvenir && (
-        <div className="box" style={{ background: "rgba(212, 175, 55, 0.05)", borderColor: "rgba(212, 175, 55, 0.3)" }}>
+        <div className="box" style={{ background: "rgba(245, 165, 36, 0.05)", borderColor: "rgba(245, 165, 36, 0.3)" }}>
           <div className="row g8" style={{ alignItems: "center", marginBottom: 10 }}>
             <Icon name="sparkles" size={18} stroke={2} />
-            <strong className="small" style={{ color: "var(--accent-gold, #D4AF37)" }}>Custom Souvenir Branding Details</strong>
+            <strong className="small" style={{ color: "var(--accent-gold, #F5A524)" }}>Custom Souvenir Branding Details</strong>
           </div>
           <div className="field">
             <label htmlFor="custom-text">Celebrant / Couple Names &amp; Details to Print</label>
@@ -362,7 +362,7 @@ export function BookingForm({
 
       {/* Cross-Sell Event Essentials Bundle */}
       {isVenue && (
-        <div className="box" style={{ background: "rgba(212, 175, 55, 0.08)", borderColor: "rgba(212, 175, 55, 0.3)" }}>
+        <div className="box" style={{ background: "rgba(245, 165, 36, 0.08)", borderColor: "rgba(245, 165, 36, 0.3)" }}>
           <div className="row g8" style={{ alignItems: "center" }}>
             <Icon name="box" size={18} stroke={2} />
             <strong className="small">Hosting at this Hall? Add Matching Essentials</strong>

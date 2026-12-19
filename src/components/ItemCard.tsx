@@ -38,7 +38,7 @@ export function ItemCard({
           </div>
         ) : isSouvenir ? (
           <div className="card-tag-right">
-            <span className="clean-grade-tag" style={{ background: "linear-gradient(135deg, #967022 0%, #D4AF37 100%)", color: "#000", fontWeight: 700 }}>
+            <span className="clean-grade-tag" style={{ background: "linear-gradient(135deg, #D97A06 0%, #F5A524 100%)", color: "#000", fontWeight: 700 }}>
               By OwambeFit
             </span>
           </div>
@@ -56,7 +56,7 @@ export function ItemCard({
           <div className="card-category">
             {item.category ?? "Owambe Look"}
           </div>
-          <span style={{ fontSize: "0.78rem", color: "#D4AF37", fontWeight: 700, display: "flex", alignItems: "center", gap: 3 }}>
+          <span style={{ fontSize: "0.78rem", color: "#F5A524", fontWeight: 700, display: "flex", alignItems: "center", gap: 3 }}>
             <span>★</span>
             <span style={{ color: "var(--ink)" }}>4.9</span>
           </span>

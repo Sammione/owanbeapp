@@ -144,8 +144,8 @@ export function CompleteTheLook({
       style={{
         marginTop: 20,
         padding: "18px 20px",
-        background: "linear-gradient(135deg, rgba(212, 175, 55, 0.09) 0%, rgba(22, 83, 55, 0.08) 100%)",
-        borderColor: "rgba(212, 175, 55, 0.35)",
+        background: "linear-gradient(135deg, rgba(245, 165, 36, 0.09) 0%, rgba(22, 83, 55, 0.08) 100%)",
+        borderColor: "rgba(245, 165, 36, 0.35)",
         borderRadius: "var(--radius-lg)",
       }}
     >
@@ -262,22 +262,13 @@ export function CompleteTheLook({
         <button
           type="button"
           onClick={handleAddBundleToBasket}
-          className="btn block"
-          style={{
-            height: 46,
-            background: "var(--ink)",
-            color: "#fff",
-            fontSize: "0.92rem",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 8,
-          }}
+          className={`btn gold block ${added ? "celebrate" : ""}`}
+          style={{ height: 48, fontSize: "0.92rem" }}
         >
           {added ? (
-            <>✔ Complete Look Added to Basket!</>
+            <><Icon name="check" size={18} stroke={2.4} /> Added to basket</>
           ) : (
-            <>✨ Add Complete Look to Basket ({pricing.itemCount} Items · {naira(pricing.discountedRentalTotal)}) →</>
+            <>Add the complete look ({pricing.itemCount} items · {naira(pricing.discountedRentalTotal)}) <Icon name="arrow" size={16} stroke={2.2} /></>
           )}
         </button>
         <span className="tiny muted" style={{ display: "block", textAlign: "center", marginTop: 6 }}>

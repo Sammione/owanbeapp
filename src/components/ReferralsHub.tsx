@@ -42,7 +42,7 @@ export function ReferralsHub({
       <div
         className="box"
         style={{
-          background: "linear-gradient(135deg, rgba(22, 83, 55, 0.12) 0%, rgba(212, 175, 55, 0.12) 100%)",
+          background: "linear-gradient(135deg, rgba(22, 83, 55, 0.12) 0%, rgba(245, 165, 36, 0.12) 100%)",
           borderColor: "rgba(22, 83, 55, 0.3)",
           padding: 24,
           borderRadius: "var(--radius-lg)",

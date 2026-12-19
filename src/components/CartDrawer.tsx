@@ -177,8 +177,8 @@ export function CartDrawer() {
                 <div
                   className="box"
                   style={{
-                    background: "rgba(212, 175, 55, 0.08)",
-                    borderColor: "rgba(212, 175, 55, 0.25)",
+                    background: "rgba(245, 165, 36, 0.08)",
+                    borderColor: "rgba(245, 165, 36, 0.25)",
                     padding: "8px 12px",
                     marginBottom: 12,
                   }}

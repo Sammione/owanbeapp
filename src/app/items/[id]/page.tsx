@@ -145,7 +145,7 @@ export default async function ItemPage({
 
           {/* Verified Anonymous Partner & Hub Card */}
           <div className="partner-hub-card">
-            <div className="hub-avatar-circle" style={{ background: "rgba(212, 175, 55, 0.12)", color: "#D4AF37", border: "1px solid rgba(212, 175, 55, 0.3)" }}>
+            <div className="hub-avatar-circle" style={{ background: "rgba(245, 165, 36, 0.12)", color: "#F5A524", border: "1px solid rgba(245, 165, 36, 0.3)" }}>
               <Icon name="shield" size={18} stroke={2.2} />
             </div>
             <div className="stack" style={{ flex: 1 }}>
@@ -158,7 +158,7 @@ export default async function ItemPage({
                 {hub ? `Intermediated & sanitized at ${hub.name} (${hub.area})` : "Handover managed via verified partner hub"}
               </span>
               {!isOwner && (
-                <span className="tiny" style={{ color: "var(--accent, #D4AF37)", opacity: 0.9 }}>
+                <span className="tiny" style={{ color: "var(--accent, #F5A524)", opacity: 0.9 }}>
                   Verified anonymous transaction · Zero direct party contact
                 </span>
               )}
@@ -333,13 +333,13 @@ export default async function ItemPage({
 
           {/* Official OwambeFit Custom Souvenir Fulfillment Specifications */}
           {isSouvenirCategory(item.category) && (
-            <div className="measurement-box" style={{ borderColor: "rgba(212, 175, 55, 0.4)" }}>
+            <div className="measurement-box" style={{ borderColor: "rgba(245, 165, 36, 0.4)" }}>
               <div className="row between">
                 <div className="row g8" style={{ alignItems: "center" }}>
                   <Icon name="sparkles" size={20} stroke={2} />
                   <h3 style={{ margin: 0 }}>Official OwambeFit Fulfillment</h3>
                 </div>
-                <span className="tiny" style={{ background: "linear-gradient(135deg, #967022 0%, #D4AF37 100%)", color: "#000", fontWeight: 700, padding: "3px 10px", borderRadius: 4 }}>
+                <span className="tiny" style={{ background: "linear-gradient(135deg, #D97A06 0%, #F5A524 100%)", color: "#000", fontWeight: 700, padding: "3px 10px", borderRadius: 4 }}>
                   Direct From OwambeFit
                 </span>
               </div>
@@ -363,9 +363,9 @@ export default async function ItemPage({
                   <strong style={{ fontSize: 15 }}>Direct to Venue or Hub</strong>
                 </div>
               </div>
-              <div className="tailor-quality-card" style={{ marginTop: 10, background: "rgba(212, 175, 55, 0.08)", borderColor: "rgba(212, 175, 55, 0.3)" }}>
+              <div className="tailor-quality-card" style={{ marginTop: 10, background: "rgba(245, 165, 36, 0.08)", borderColor: "rgba(245, 165, 36, 0.3)" }}>
                 <div className="tqc-title">
-                  <span style={{ color: "var(--accent-gold, #D4AF37)" }}>100% Quality &amp; Branding Guarantee</span>
+                  <span style={{ color: "var(--accent-gold, #F5A524)" }}>100% Quality &amp; Branding Guarantee</span>
                 </div>
                 <p className="tqc-desc" style={{ color: "var(--ink-secondary)" }}>
                   Produced, branded, and packaged directly by the OwambeFit team. No random third-party vendors. A high-resolution digital 3D proof is sent to you on WhatsApp for approval before mass production.

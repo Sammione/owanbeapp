@@ -176,7 +176,7 @@ export default function BundlesPage() {
           style={{
             padding: 24,
             borderRadius: "var(--radius-lg)",
-            background: "linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(26, 26, 28, 0.96) 100%)",
+            background: "linear-gradient(135deg, rgba(245, 165, 36, 0.1) 0%, rgba(31, 26, 57, 0.96) 100%)",
             borderColor: "var(--accent-gold)",
             color: "#ffffff",
           }}
@@ -221,7 +221,7 @@ export default function BundlesPage() {
 
             <div className="line" style={{ fontSize: "1.15rem", color: "#ffffff" }}>
               <strong>Grand Total Due Now</strong>
-              <strong style={{ color: "#D4AF37", fontSize: "1.3rem" }}>{naira(pricing.grandBundleTotal)}</strong>
+              <strong style={{ color: "#F5A524", fontSize: "1.3rem" }}>{naira(pricing.grandBundleTotal)}</strong>
             </div>
           </div>
 
@@ -229,20 +229,9 @@ export default function BundlesPage() {
             <button
               type="button"
               onClick={handleAddBundle}
-              className="btn block"
+              className={`btn gold block ${added ? "celebrate" : ""}`}
               disabled={selectedItems.length === 0}
-              style={{
-                height: 50,
-                background: "linear-gradient(90deg, #D4AF37 0%, #B89728 100%)",
-                color: "#111",
-                fontWeight: 800,
-                fontSize: "1rem",
-                border: "none",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 8,
-              }}
+              style={{ height: 52, fontSize: "1rem" }}
             >
               {added ? (
                 <><Icon name="check" size={18} stroke={2.4} /> Added to basket</>

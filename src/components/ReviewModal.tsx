@@ -134,7 +134,7 @@ export function ReviewModal({
                       border: "none",
                       cursor: "pointer",
                       fontSize: "1.8rem",
-                      color: star <= (hoverRating || rating) ? "#D4AF37" : "var(--border)",
+                      color: star <= (hoverRating || rating) ? "#F5A524" : "var(--border)",
                       transition: "transform 0.1s ease",
                       transform: star <= (hoverRating || rating) ? "scale(1.1)" : "scale(1)",
                       padding: 2,

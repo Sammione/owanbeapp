@@ -94,7 +94,7 @@ export default async function Verify({ searchParams }: { searchParams: Promise<{
           );
         })}
 
-        <div className="box" style={{ background: "rgba(212, 175, 55, 0.08)", borderColor: "rgba(212, 175, 55, 0.3)" }}>
+        <div className="box" style={{ background: "rgba(245, 165, 36, 0.08)", borderColor: "rgba(245, 165, 36, 0.3)" }}>
           <div className="line"><span>Total Paid (Paystack)</span><strong>{naira(totalPaid)}</strong></div>
           <div className="line muted small">
             <span>Includes 100% Refundable Deposit</span>
@@ -120,7 +120,7 @@ export default async function Verify({ searchParams }: { searchParams: Promise<{
         <div
           className="box"
           style={{
-            background: "linear-gradient(135deg, rgba(22, 83, 55, 0.08) 0%, rgba(212, 175, 55, 0.08) 100%)",
+            background: "linear-gradient(135deg, rgba(22, 83, 55, 0.08) 0%, rgba(245, 165, 36, 0.08) 100%)",
             borderColor: "rgba(22, 83, 55, 0.3)",
             padding: 16,
             textAlign: "center",

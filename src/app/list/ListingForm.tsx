@@ -371,12 +371,12 @@ export function ListingForm({
             ? "rgba(22, 83, 55, 0.08)"
             : isService
             ? "rgba(22, 83, 55, 0.08)"
-            : "rgba(212, 175, 55, 0.08)",
+            : "rgba(245, 165, 36, 0.08)",
           borderColor: isVenue
             ? "rgba(22, 83, 55, 0.3)"
             : isService
             ? "rgba(22, 83, 55, 0.3)"
-            : "rgba(212, 175, 55, 0.3)",
+            : "rgba(245, 165, 36, 0.3)",
         }}
       >
         <Icon name={isVenue ? "shield" : isService ? "utensils" : isEquipment ? "box" : "shield"} size={24} stroke={2} />

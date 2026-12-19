@@ -322,7 +322,7 @@ export default async function Me({
   if (tab === "bank") {
     body = (
       <div className="stack g20 narrow" style={{ maxWidth: 540, margin: 0 }}>
-        <div className="box" style={{ background: "rgba(212, 175, 55, 0.08)", borderColor: "rgba(212, 175, 55, 0.3)" }}>
+        <div className="box" style={{ background: "rgba(245, 165, 36, 0.08)", borderColor: "rgba(245, 165, 36, 0.3)" }}>
           <h3 style={{ margin: "0 0 6px" }}>Paystack NUBAN Payout Account</h3>
           <p className="small muted">
             Earnings (70% per rental) are automatically transferred to your verified Nigerian bank account after every clean return. Your bank details and identity are strictly private from renters.
@@ -349,7 +349,7 @@ export default async function Me({
         <div
           className="box"
           style={{
-            background: "linear-gradient(135deg, rgba(212, 175, 55, 0.14) 0%, rgba(26, 26, 28, 0.95) 100%)",
+            background: "linear-gradient(135deg, rgba(245, 165, 36, 0.14) 0%, rgba(31, 26, 57, 0.95) 100%)",
             borderColor: "var(--gold)",
             color: "#fff",
             marginBottom: 20,
