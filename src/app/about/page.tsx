@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { BeadDivider } from "@/components/home/BeadDivider";
 
 export const metadata: Metadata = {
   title: "About Us | OwambeFit – Lagos",
@@ -12,23 +13,27 @@ export default function AboutPage() {
   return (
     <div className="about-page">
       {/* Editorial Header */}
-      <section className="about-hero-clean">
+      <section className="about-hero-clean brand-panel">
+        <img src="/logo-mark.png" alt="" className="brand-hero-crest" aria-hidden="true" />
         <div className="about-hero-container">
+          <span className="brand-hero-kicker">
+            <span className="kicker-bead" aria-hidden="true" />
+            Our story
+          </span>
           <h1 className="about-title-clean">
-            Rent luxury traditional wear.
-            <br />
-            Monetize your wardrobe.
+            Look your best at every owambe.{" "}
+            <span className="gold-text">Without buying it twice.</span>
           </h1>
           <p className="about-lead-clean">
             OwambeFit is a Lagos marketplace that connects guests attending parties and weddings with verified traditional attire, celebration venues, and party equipment.
           </p>
 
           <div className="about-actions-clean">
-            <Link href="/" className="btn primary">
-              Browse Outfits
+            <Link href="/" className="btn gold">
+              Start planning <Icon name="arrow" size={16} stroke={2.2} />
             </Link>
-            <Link href="/list" className="btn ghost">
-              List Your Outfits (Earn 70%)
+            <Link href="/list" className="btn on-brand-ghost">
+              List your outfits (earn 70%)
             </Link>
           </div>
         </div>
@@ -57,7 +62,7 @@ export default function AboutPage() {
       </section>
 
       {/* Origin & Why We Started */}
-      <section className="about-article-section">
+      <section className="about-article-section reveal">
         <div className="about-article-container">
           <h2>Why we started OwambeFit</h2>
           <div className="about-prose">
@@ -75,8 +80,9 @@ export default function AboutPage() {
       </section>
 
       {/* Meet The Founders */}
-      <section className="about-founders-clean">
+      <section className="about-founders-clean reveal">
         <div className="about-article-container">
+          <BeadDivider className="about-divider" />
           <h2>Meet the founders</h2>
           <p className="muted" style={{ marginBottom: 32, fontSize: "1.05rem", lineHeight: 1.6 }}>
             One of us makes sure the outfit is beautiful. The other makes sure the rental is smooth and safe. Together, we make owambe dressing easy.
@@ -127,7 +133,7 @@ export default function AboutPage() {
           </div>
 
           {/* Together closing note */}
-          <div className="founders-together-box">
+          <div className="founders-together-box brand-panel">
             <span className="together-label">Together</span>
             <p className="together-text">
               Jadesola brings the style and standards. Samuel brings the systems and trust. We started OwambeFit so you can look your best at every owambe without buying an outfit you’ll wear once.
@@ -137,8 +143,9 @@ export default function AboutPage() {
       </section>
 
       {/* How It Works in Practice */}
-      <section className="about-steps-section">
+      <section className="about-steps-section reveal">
         <div className="about-article-container">
+          <BeadDivider className="about-divider" />
           <h2>How it works</h2>
           <div className="about-steps-grid">
             <div className="step-card-clean">
@@ -169,7 +176,7 @@ export default function AboutPage() {
       </section>
 
       {/* Partner Hubs & Operations */}
-      <section className="about-hubs-section">
+      <section className="about-hubs-section reveal">
         <div className="about-article-container">
           <div className="hubs-card-clean">
             <div className="hubs-info">

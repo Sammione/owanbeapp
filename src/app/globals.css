@@ -3813,3 +3813,303 @@ input[type="number"] {
   .cat-tile-text { left: 14px; right: 48px; bottom: 12px; }
   .cat-tile-arrow { width: 28px; height: 28px; right: 12px; bottom: 12px; }
 }
+
+/* ==========================================================================
+   BRAND REDESIGN — About page
+   ========================================================================== */
+.about-hero-clean.brand-panel {
+  margin: 24px 24px 0;
+  border-radius: 28px;
+  padding: clamp(44px, 6vw, 80px) clamp(22px, 5vw, 56px);
+  border-bottom: 1px solid rgba(245, 165, 36, 0.28);
+}
+
+@media (max-width: 680px) {
+  .about-hero-clean.brand-panel {
+    margin: 16px 16px 0;
+    border-radius: 22px;
+  }
+}
+
+.about-hero-clean.brand-panel .about-hero-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-hero-clean.brand-panel .about-title-clean {
+  color: #FFFFFF;
+  font-size: clamp(2.3rem, 5.4vw, 3.8rem);
+  line-height: 1.06;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.about-hero-clean.brand-panel .about-title-clean .gold-text {
+  font-style: italic;
+  padding-right: 0.08em;
+}
+
+.about-hero-clean.brand-panel .about-lead-clean {
+  color: rgba(244, 241, 255, 0.78);
+  margin: 0 0 8px;
+  max-width: 640px;
+}
+
+/* Facts become a row of gold-diamond highlights */
+.about-facts-bar {
+  background: transparent;
+  border-bottom: 0;
+  padding: 32px 20px 0;
+}
+
+.fact-item {
+  padding-left: 18px;
+  position: relative;
+}
+
+.fact-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: var(--accent-gold);
+  box-shadow: 0 0 10px rgba(245, 165, 36, 0.5);
+}
+
+.fact-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+
+.about-divider {
+  margin-bottom: 40px;
+}
+
+/* Founders: indigo badges with a gold ring, gold glow on hover */
+.founder-initials-badge,
+.founder-initials-badge.samuel-badge {
+  background: var(--brand-indigo);
+  color: var(--brand-gold);
+  border: 2px solid var(--brand-gold);
+  box-shadow: 0 0 0 4px var(--bg-elevated), 0 0 0 5px rgba(245, 165, 36, 0.35);
+}
+
+.founder-clean-card {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s var(--ease-out);
+}
+
+.founder-clean-card:hover {
+  border-color: rgba(245, 165, 36, 0.45);
+  box-shadow: 0 18px 40px -18px rgba(245, 165, 36, 0.3);
+  transform: translateY(-2px);
+}
+
+.founders-together-box.brand-panel {
+  border-left: 1px solid rgba(245, 165, 36, 0.28);
+  border-radius: 20px;
+  padding: 28px 32px;
+}
+
+.founders-together-box.brand-panel .together-text {
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.5;
+}
+
+/* Steps: gold diamond numbers */
+.step-number {
+  position: relative;
+  isolation: isolate;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  margin: 4px 0 16px 2px;
+  background: transparent;
+  border: 0;
+  color: var(--brand-gold);
+}
+
+.step-number::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  transform: rotate(45deg);
+  border-radius: 5px;
+  background: var(--brand-indigo);
+  border: 1.5px solid var(--brand-gold);
+}
+
+.step-card-clean {
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-out);
+}
+
+.step-card-clean:hover {
+  border-color: rgba(245, 165, 36, 0.45);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   BRAND REDESIGN — Bundles page
+   ========================================================================== */
+.bundle-hero {
+  border-radius: 26px;
+  padding: clamp(28px, 5vw, 56px) clamp(20px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.bundle-hero .brand-hero-crest {
+  right: auto;
+  left: 50%;
+  top: -60px;
+  margin-left: -260px;
+  opacity: 0.07;
+}
+
+@media (max-width: 899px) {
+  .bundle-hero .brand-hero-crest { margin-left: -170px; }
+}
+
+.bundle-back {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.bundle-back:hover {
+  border-color: var(--brand-gold);
+  color: var(--brand-gold);
+}
+
+.bundle-hero .brand-hero-kicker { margin-top: 18px; }
+
+.bundle-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.05;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.bundle-hero-title .gold-text {
+  font-style: italic;
+  padding-right: 0.08em;
+}
+
+.bundle-hero-body {
+  max-width: 620px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: rgba(244, 241, 255, 0.78);
+}
+
+.bundle-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.bundle-preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(244, 241, 255, 0.8);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bundle-preset svg { color: var(--brand-gold); }
+
+.bundle-preset:hover {
+  border-color: rgba(245, 165, 36, 0.6);
+  color: #FFFFFF;
+}
+
+.bundle-preset[aria-pressed="true"] {
+  background: var(--brand-gold-gradient);
+  border-color: var(--brand-gold);
+  color: #1A1206;
+  box-shadow: 0 10px 26px -10px rgba(245, 165, 36, 0.7);
+}
+
+.bundle-preset[aria-pressed="true"] svg { color: #1A1206; }
+
+/* The four piece cards */
+.bundle-slot {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+  opacity: 0.62;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.bundle-slot:hover {
+  opacity: 0.9;
+  transform: translateX(2px);
+}
+
+.bundle-slot.on {
+  opacity: 1;
+  background: var(--bg-elevated);
+  border-color: rgba(245, 165, 36, 0.65);
+  box-shadow: 0 0 0 1px rgba(245, 165, 36, 0.2), 0 14px 30px -18px rgba(245, 165, 36, 0.45);
+}
+
+/* Price summary on the indigo brand surface (kept calm: no drifting crest) */
+.bundle-summary {
+  padding: 26px;
+  border-radius: 22px;
+}
+
+.bundle-summary .hr {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Bundles layout: one column on phones, two from tablet up */
+.bundle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .bundle-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .bundle-hero { padding-top: 64px; }
+  .bundle-hero .brand-hero-kicker { margin-top: 0; }
+  .bundle-slot { padding: 12px; }
+  .bundle-summary { padding: 20px; }
+}

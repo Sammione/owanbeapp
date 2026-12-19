@@ -57,58 +57,50 @@ export default function BundlesPage() {
 
   return (
     <div className="container">
-      {/* Top Breadcrumb */}
-      <div className="row between" style={{ alignItems: "center", marginBottom: 16 }}>
-        <Link href="/" className="iconbtn" aria-label="Back to explore">
-          <Icon name="back" stroke={2} />
+      {/* Brand header: indigo stage with the preset looks */}
+      <section className="bundle-hero brand-panel">
+        <img src="/logo-mark.png" alt="" className="brand-hero-crest" aria-hidden="true" />
+        <Link href="/" className="bundle-back" aria-label="Back to explore">
+          <Icon name="back" size={18} stroke={2} />
         </Link>
-        <span className="pill ok" style={{ textTransform: "uppercase", fontSize: "0.75rem", letterSpacing: 1 }}>
-          Complete the Look
+
+        <span className="brand-hero-kicker">
+          <span className="kicker-bead" aria-hidden="true" />
+          Complete the look · save 15%
         </span>
-      </div>
-
-      {/* Hero Header */}
-      <div style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 24px" }}>
-        <h1 style={{ fontSize: "2rem", marginBottom: 8 }}>Outfit Bundle Builder</h1>
-        <p className="muted" style={{ fontSize: "1rem" }}>
-          Never worry about mismatched colors or last-minute shoe hunting. Pair your Aso-ebi or Agbada with matching Auto-Gele, royal coral beads, and designer footwear as a <strong>15% discounted bundle</strong>.
+        <h1 className="bundle-hero-title">
+          One look, <span className="gold-text">head to toe.</span>
+        </h1>
+        <p className="bundle-hero-body">
+          No more mismatched colours or last-minute shoe hunting. Pair your aso-ebi or agbada with a matching gele or fila, coral beads and shoes, and get 15% off the whole look.
         </p>
-      </div>
 
-      {/* Preset Selector */}
-      <div className="row g10 wrap" style={{ justifyContent: "center", marginBottom: 24 }}>
-        {CURATED_BUNDLES.map((bundle) => {
-          const isSelected = selectedPresetId === bundle.id;
-          return (
-            <button
-              key={bundle.id}
-              type="button"
-              onClick={() => handleSelectPreset(bundle)}
-              style={{
-                padding: "10px 18px",
-                borderRadius: "var(--radius-pill)",
-                border: isSelected ? "2px solid var(--accent-gold)" : "1px solid var(--border)",
-                background: isSelected ? "var(--accent-gold-soft)" : "var(--bg-elevated)",
-                color: isSelected ? "var(--ink)" : "var(--ink-secondary)",
-                fontWeight: isSelected ? 700 : 500,
-                fontSize: "0.9rem",
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-              }}
-            >
-              {bundle.title}
-            </button>
-          );
-        })}
-      </div>
+        <div className="bundle-presets" role="group" aria-label="Choose a look">
+          {CURATED_BUNDLES.map((bundle) => {
+            const isSelected = selectedPresetId === bundle.id;
+            return (
+              <button
+                key={bundle.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => handleSelectPreset(bundle)}
+                className="bundle-preset"
+              >
+                <Icon name="crown" size={16} stroke={1.8} />
+                {bundle.title}
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Active Bundle Showcase Grid */}
-      <div className="grid2" style={{ gap: 24, alignItems: "start" }}>
+      <div className="bundle-grid">
         {/* Left Column: 4 Bundle Slots */}
         <div className="stack g12">
-          <div className="row between" style={{ alignItems: "baseline" }}>
-            <h2 style={{ fontSize: "1.2rem", margin: 0 }}>4-Piece Ensemble Elements</h2>
-            <span className="tiny muted">Toggle elements to customize</span>
+          <div className="row between" style={{ alignItems: "baseline", marginBottom: 4 }}>
+            <h2 style={{ fontSize: "1.35rem", margin: 0 }}>The four pieces</h2>
+            <span className="tiny muted">Tap a piece to add or remove it</span>
           </div>
 
           {[
@@ -122,16 +114,7 @@ export default function BundlesPage() {
               <div
                 key={key}
                 onClick={() => toggleSlot(key)}
-                className="box"
-                style={{
-                  padding: 14,
-                  borderRadius: "var(--radius-md)",
-                  border: isChecked ? "1.5px solid var(--accent-gold)" : "1px solid var(--border)",
-                  background: isChecked ? "var(--bg-elevated)" : "var(--bg-inset)",
-                  opacity: isChecked ? 1 : 0.6,
-                  cursor: "pointer",
-                  transition: "all 0.2s ease",
-                }}
+                className={`bundle-slot ${isChecked ? "on" : ""}`}
               >
                 <div className="row between" style={{ alignItems: "center" }}>
                   <div className="row g12" style={{ alignItems: "center", flex: 1, minWidth: 0 }}>
@@ -146,7 +129,7 @@ export default function BundlesPage() {
                       src={item.photos?.[0]}
                       alt={item.title}
                       className="cart-item-thumb"
-                      style={{ width: 56, height: 56, borderRadius: "var(--radius-sm)" }}
+                      style={{ width: 64, height: 64, borderRadius: 10 }}
                     />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <span className="tiny-label" style={{ color: "var(--accent-gold)", display: "block" }}>
@@ -172,21 +155,14 @@ export default function BundlesPage() {
 
         {/* Right Column: Pricing & 1-Click Booking */}
         <div
-          className="box sticky-summary"
-          style={{
-            padding: 24,
-            borderRadius: "var(--radius-lg)",
-            background: "linear-gradient(135deg, rgba(245, 165, 36, 0.1) 0%, rgba(31, 26, 57, 0.96) 100%)",
-            borderColor: "var(--accent-gold)",
-            color: "#ffffff",
-          }}
+          className="sticky-summary brand-panel bundle-summary"
         >
           <div className="row between" style={{ alignItems: "center", marginBottom: 8 }}>
-            <span className="pill ok" style={{ fontSize: "0.75rem", background: "#165337", color: "#fff" }}>
+            <span className="pill" style={{ fontSize: "0.75rem", background: "rgba(245, 165, 36, 0.16)", color: "var(--brand-gold-light)" }}>
               {activePreset.tag}
             </span>
             <span className="tiny" style={{ color: "rgba(255,255,255,0.7)" }}>
-              {selectedItems.length} Pieces Selected
+              {selectedItems.length} of 4 pieces selected
             </span>
           </div>
 
@@ -201,27 +177,27 @@ export default function BundlesPage() {
 
           <div className="stack g8" style={{ fontSize: "0.9rem" }}>
             <div className="line" style={{ color: "rgba(255,255,255,0.8)" }}>
-              <span>Standard Individual Hire</span>
+              <span>Renting each piece separately</span>
               <span style={{ textDecoration: "line-through" }}>{naira(pricing.originalRentalTotal)}</span>
             </div>
 
             {pricing.discountNaira > 0 && (
               <div className="line" style={{ color: "#4ADE80", fontWeight: 700 }}>
-                <span>Complete the Look Discount (15% OFF)</span>
+                <span>Complete-the-look discount (15%)</span>
                 <span>-{naira(pricing.discountNaira)}</span>
               </div>
             )}
 
             <div className="line" style={{ color: "rgba(255,255,255,0.8)" }}>
-              <span>Refundable Security Deposit (100% Back)</span>
+              <span>Refundable deposit (100% back)</span>
               <span>{naira(pricing.totalDeposit)}</span>
             </div>
 
             <div className="hr" style={{ borderColor: "rgba(255,255,255,0.15)", margin: "8px 0" }} />
 
             <div className="line" style={{ fontSize: "1.15rem", color: "#ffffff" }}>
-              <strong>Grand Total Due Now</strong>
-              <strong style={{ color: "#F5A524", fontSize: "1.3rem" }}>{naira(pricing.grandBundleTotal)}</strong>
+              <strong>Total due now</strong>
+              <strong className="gold-text" style={{ fontSize: "1.6rem", fontFamily: "var(--font-serif)" }}>{naira(pricing.grandBundleTotal)}</strong>
             </div>
           </div>
 
