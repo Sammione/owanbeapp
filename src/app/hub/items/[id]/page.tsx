@@ -60,7 +60,7 @@ export default async function Inspect({ params, searchParams }: { params: Promis
             ))}
           </div>
         </div>
-        <div className="grid2">
+        <div className="grid2 form-grid">
           <div className="field">
             <label htmlFor="quality">Fabric quality</label>
             <select id="quality" name="quality" className="input" defaultValue={item.quality ?? "standard"}>

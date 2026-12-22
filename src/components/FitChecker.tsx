@@ -114,7 +114,6 @@ export function FitChecker({ item }: { item: GarmentMeasures }) {
           type="button"
           className="btn small ghost"
           onClick={() => setOpen(!open)}
-          style={{ minHeight: 32, padding: "0 10px", fontSize: 12 }}
         >
           {open ? "Hide Calculator" : hasAnyInput ? "Update Sizing" : "Check Your Fit"}
         </button>
@@ -128,7 +127,6 @@ export function FitChecker({ item }: { item: GarmentMeasures }) {
               <button
                 type="button"
                 className={`filter-pill ${unit === "in" ? "active" : ""}`}
-                style={{ padding: "2px 8px", fontSize: 11 }}
                 onClick={() => {
                   setUnit("in");
                   updateSizing(bodyBust, bodyWaist, bodyHip, "in");
@@ -139,7 +137,6 @@ export function FitChecker({ item }: { item: GarmentMeasures }) {
               <button
                 type="button"
                 className={`filter-pill ${unit === "cm" ? "active" : ""}`}
-                style={{ padding: "2px 8px", fontSize: 11 }}
                 onClick={() => {
                   setUnit("cm");
                   updateSizing(bodyBust, bodyWaist, bodyHip, "cm");
@@ -159,7 +156,7 @@ export function FitChecker({ item }: { item: GarmentMeasures }) {
                   type="number"
                   step="0.5"
                   className="input"
-                  style={{ minHeight: 38, padding: "6px 10px", fontSize: 13 }}
+                  inputMode="decimal"
                   placeholder={unit === "in" ? "e.g. 36" : "e.g. 91"}
                   value={bodyBust}
                   onChange={(e) => {
@@ -178,7 +175,7 @@ export function FitChecker({ item }: { item: GarmentMeasures }) {
                   type="number"
                   step="0.5"
                   className="input"
-                  style={{ minHeight: 38, padding: "6px 10px", fontSize: 13 }}
+                  inputMode="decimal"
                   placeholder={unit === "in" ? "e.g. 30" : "e.g. 76"}
                   value={bodyWaist}
                   onChange={(e) => {
@@ -197,7 +194,7 @@ export function FitChecker({ item }: { item: GarmentMeasures }) {
                   type="number"
                   step="0.5"
                   className="input"
-                  style={{ minHeight: 38, padding: "6px 10px", fontSize: 13 }}
+                  inputMode="decimal"
                   placeholder={unit === "in" ? "e.g. 40" : "e.g. 102"}
                   value={bodyHip}
                   onChange={(e) => {

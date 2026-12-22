@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { Icon } from "@/components/Icon";
 import type { Review } from "@/lib/reviews";
+import { useSheet } from "@/lib/sheet";
 
 export function ReviewModal({
   itemId,
@@ -25,6 +26,8 @@ export function ReviewModal({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+
+  useSheet(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -75,7 +78,7 @@ export function ReviewModal({
 
   return (
     <div
-      className="cart-backdrop"
+      className="cart-backdrop review-backdrop"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -83,7 +86,7 @@ export function ReviewModal({
       style={{ display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1100 }}
     >
       <div
-        className="box"
+        className="box review-sheet"
         onClick={(e) => e.stopPropagation()}
         style={{
           width: "100%",
@@ -161,7 +164,7 @@ export function ReviewModal({
               <label className="tiny-label" style={{ display: "block", marginBottom: 6 }}>
                 How Did It Fit?
               </label>
-              <div className="seg" role="group">
+              <div className="seg seg3" role="group">
                 <button
                   type="button"
                   aria-pressed={fitFeedback === "runs_small"}

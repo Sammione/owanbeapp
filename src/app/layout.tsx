@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import "./globals.css";
+import "./phone.css";
+import { Suspense } from "react";
 import { BottomNav, TopLinks } from "@/components/NavLinks";
 import { getUserAndProfile } from "@/lib/auth";
 import { CartProvider } from "@/context/CartContext";
@@ -9,6 +11,9 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { CartButton } from "@/components/CartButton";
 import { SupportWidget } from "@/components/SupportWidget";
 import { ReferralBanner } from "@/components/ReferralBanner";
+import { FooterGate } from "@/components/FooterGate";
+import { KeyboardWatcher } from "@/components/KeyboardWatcher";
+import { SupportButton } from "@/components/SupportButton";
 
 export const metadata: Metadata = {
   title: "OwambeFit – Attire, Venues & Event Essentials for your Owambe | Lagos",
@@ -66,23 +71,25 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
               <TopLinks signedIn={!!user} staff={staff} />
 
-              <div className="row g8" style={{ alignItems: "center" }} data-mobile-only>
+              <div className="row g4" style={{ alignItems: "center" }} data-mobile-only>
+                <SupportButton />
                 <CartButton />
                 {!user ? (
-                  <Link href="/login" className="btn small ghost">
+                  <Link href="/login" className="btn small ghost header-signin">
                     Sign in
                   </Link>
-                ) : (
-                  <Link href="/me?tab=profile" className="btn small ghost">
+                ) : staff ? (
+                  // Staff have Hub in the bottom bar where everyone else has Account.
+                  <Link href="/me?tab=profile" className="btn small ghost header-signin">
                     Account
                   </Link>
-                )}
+                ) : null}
               </div>
             </header>
 
             <main id="main-content">{children}</main>
 
-          <footer className="luxury-footer">
+          <FooterGate>
             <div className="footer-top">
               <div className="footer-brand">
                 <Link href="/" className="footer-logo-link" aria-label="OwambeFit Home">
@@ -103,14 +110,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
 
               <div className="footer-cols">
-                <div className="footer-col">
+                <div className="footer-col wide-only">
                   <h4>Attire & Footwear</h4>
                   <Link href="/?pillar=fashion&category=Aso-ebi+%2F+lace">Aso-ebi & Lace</Link>
                   <Link href="/?pillar=fashion&category=Agbada">Regal Agbada</Link>
                   <Link href="/?pillar=fashion&category=Shoes+%26+Footwear">Shoes & Footwear</Link>
                   <Link href="/?pillar=fashion&category=Gele">Auto-Gele & Beads</Link>
                 </div>
-                <div className="footer-col">
+                <div className="footer-col wide-only">
                   <h4>Equipment & Catering</h4>
                   <Link href="/?pillar=equipment&category=Coolers+%26+Ice+Chests">Coolers & Ice Chests</Link>
                   <Link href="/?pillar=equipment&category=Cooking+Pots+%26+Burners">Cast-Iron Party Pots</Link>
@@ -146,10 +153,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 Payments & Automated Refunds powered by Paystack
               </span>
             </div>
-          </footer>
+          </FooterGate>
         </div>
 
-          <BottomNav staff={staff} />
+          <Suspense>
+            <BottomNav staff={staff} />
+          </Suspense>
+          <KeyboardWatcher />
           <CartDrawer />
           <SupportWidget />
         </CartProvider>

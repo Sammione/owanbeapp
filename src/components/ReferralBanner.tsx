@@ -10,7 +10,8 @@ export function ReferralBanner() {
     try {
       if (typeof window !== "undefined") {
         const urlParams = new URLSearchParams(window.location.search);
-        const code = urlParams.get("ref");
+        // Paystack also returns people to /bookings/verify with ?ref=, and that one is a payment reference.
+        const code = window.location.pathname.startsWith("/bookings") ? null : urlParams.get("ref");
         if (code) {
           setRefCode(code.toUpperCase());
           localStorage.setItem("owambe_invite_ref", code.toUpperCase());
@@ -31,7 +32,7 @@ export function ReferralBanner() {
       style={{
         background: "linear-gradient(90deg, #165337 0%, #1e3a8a 100%)",
         color: "#ffffff",
-        padding: "8px 16px",
+        padding: "calc(8px + env(safe-area-inset-top, 0px)) 8px 8px 16px",
         fontSize: "0.85rem",
         display: "flex",
         alignItems: "center",
@@ -56,12 +57,12 @@ export function ReferralBanner() {
           border: "none",
           color: "rgba(255,255,255,0.8)",
           cursor: "pointer",
-          padding: 4,
+          padding: 12,
           display: "flex",
           alignItems: "center",
         }}
       >
-        <Icon name="x" size={14} stroke={2} />
+        <Icon name="x" size={16} stroke={2} />
       </button>
     </div>
   );

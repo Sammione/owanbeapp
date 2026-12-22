@@ -68,7 +68,7 @@ export function VendorForm({
         />
       </div>
 
-      <div className="grid2">
+      <div className="grid2 form-grid">
         <div className="field">
           <label htmlFor="v_type">Vendor Type / Specialty *</label>
           <select
@@ -99,13 +99,14 @@ export function VendorForm({
         </div>
       </div>
 
-      <div className="grid2">
+      <div className="grid2 form-grid">
         <div className="field">
           <label htmlFor="phone">Official WhatsApp / Call Phone *</label>
           <input
             id="phone"
             name="phone"
             type="tel"
+            autoComplete="tel"
             className="input"
             placeholder="080 1234 5678"
             required

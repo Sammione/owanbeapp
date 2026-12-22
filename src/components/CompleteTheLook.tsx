@@ -96,7 +96,7 @@ export function CompleteTheLook({
       }}
     >
       {/* Header */}
-      <div className="row between" style={{ alignItems: "flex-start", marginBottom: 12 }}>
+      <div className="row between ctl-head" style={{ alignItems: "flex-start", marginBottom: 12 }}>
         <div>
           <div className="row g6" style={{ alignItems: "center" }}>
             <span style={{ fontSize: "1.2rem" }}>✨</span>
@@ -128,7 +128,7 @@ export function CompleteTheLook({
         >
           <div className="row g10" style={{ alignItems: "center" }}>
             <span style={{ color: "var(--grade-a)", fontWeight: 700 }}>✔</span>
-            <Photo src={currentItem.photos?.[0]} alt={currentItem.title} className="cart-item-thumb" style={{ width: 44, height: 44 }} />
+            <Photo src={currentItem.photos?.[0]} alt={currentItem.title} className="cart-item-thumb" sizes="48px" style={{ width: 44, height: 44 }} />
             <div>
               <strong className="small" style={{ display: "block" }}>{currentItem.title}</strong>
               <span className="tiny muted">{currentItem.category} (Main Attire)</span>
@@ -164,7 +164,7 @@ export function CompleteTheLook({
                   aria-label={`Select ${acc.title}`}
                   style={{ width: 16, height: 16, accentColor: "var(--grade-a)" }}
                 />
-                <Photo src={acc.photos?.[0]} alt={acc.title} className="cart-item-thumb" style={{ width: 44, height: 44 }} />
+                <Photo src={acc.photos?.[0]} alt={acc.title} className="cart-item-thumb" sizes="48px" style={{ width: 44, height: 44 }} />
                 <div>
                   <strong className="small" style={{ display: "block" }}>{acc.title}</strong>
                   <span className="tiny muted">{acc.category} {acc.size_label ? `· ${acc.size_label}` : ""}</span>

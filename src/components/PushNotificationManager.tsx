@@ -80,22 +80,23 @@ export function PushNotificationManager({
             </strong>
             {permission === "granted" ? (
               <span className="pill ok" style={{ fontSize: "0.72rem" }}>Active</span>
-            ) : (
+            ) : isSupported ? (
               <span className="pill warn" style={{ fontSize: "0.72rem" }}>Setup Available</span>
-            )}
+            ) : null}
           </div>
           <p className="tiny muted" style={{ margin: 0, maxWidth: 540 }}>
             Automated alerts sent directly to your phone / browser: <strong>2 days before event</strong> (ready at hub), <strong>day-of pickup</strong> (pickup code), and <strong>return deadline</strong> (to recover 100% of your deposit).
           </p>
         </div>
 
+        {/* The Android app's web view has no notifications, so the button would do nothing there. */}
+        {isSupported && (
         <div className="row g8" style={{ alignItems: "center" }}>
           {permission !== "granted" ? (
             <button
               type="button"
               onClick={handleEnableNotifications}
-              className="btn small"
-              style={{ background: "var(--grade-a)", color: "#fff", borderColor: "var(--grade-a)" }}
+              className="btn small green"
             >
               Turn On Reminders
             </button>
@@ -110,6 +111,7 @@ export function PushNotificationManager({
             </button>
           )}
         </div>
+        )}
       </div>
 
       {/* Reminder Milestones Timeline */}
@@ -122,7 +124,7 @@ export function PushNotificationManager({
             {reminders.map((r, i) => (
               <div
                 key={r.id}
-                className="row between"
+                className="row between reminder-row"
                 style={{
                   alignItems: "center",
                   padding: "6px 10px",

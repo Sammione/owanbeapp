@@ -18,6 +18,9 @@ import { DEMO_SOUVENIRS } from "@/lib/demo-souvenirs";
 import { BeadDivider } from "@/components/home/BeadDivider";
 import { EventRibbon } from "@/components/home/EventRibbon";
 import { CategoryTiles } from "@/components/home/CategoryTiles";
+import { ActiveIntoView } from "@/components/ActiveIntoView";
+import { HubSelect } from "@/components/HubSelect";
+import Image from "next/image";
 
 type SP = Promise<{
   q?: string;
@@ -202,7 +205,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
   }
 
   return (
-    <div className="container">
+    <div className={`container home ${isFiltered ? "is-filtered" : ""}`}>
       {/* Brand hero: indigo stage with beadwork texture and a Look / Venue / Feast collage */}
       {!isFiltered && (
         <section className="brand-hero">
@@ -224,7 +227,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
             </p>
 
             <div className="brand-hero-actions">
-              <a href="#catalog" className="btn gold">
+              <a href="#listings" className="btn gold">
                 Start planning <Icon name="arrow" size={16} stroke={2.2} />
               </a>
               <Link href="/list" className="btn on-brand-ghost">
@@ -241,15 +244,15 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
 
           <div className="brand-hero-collage" aria-label="The look, the venue and the feast">
             <figure className="collage-tile venue">
-              <img src="/images/real/venue-anambra-aisle.jpg" alt="A flower-decorated wedding aisle in Anambra State" loading="eager" />
+              <Image src="/images/real/venue-anambra-aisle.jpg" alt="A flower-decorated wedding aisle in Anambra State" fill sizes="(max-width: 899px) 40vw, 330px" priority />
               <figcaption>The Venue</figcaption>
             </figure>
             <figure className="collage-tile look">
-              <img src="/images/real/look-yoruba-couple-aso-oke.jpg" alt="A Yoruba bride and groom in matching blue aso-oke with gele and fila" loading="eager" />
+              <Image src="/images/real/look-yoruba-couple-aso-oke.jpg" alt="A Yoruba bride and groom in matching blue aso-oke with gele and fila" fill sizes="(max-width: 899px) 35vw, 260px" priority />
               <figcaption>The Look</figcaption>
             </figure>
             <figure className="collage-tile feast">
-              <img src="/images/real/feast-party-jollof.jpg" alt="A tray of smoky party jollof rice" loading="eager" />
+              <Image src="/images/real/feast-party-jollof.jpg" alt="A tray of smoky party jollof rice" fill sizes="(max-width: 899px) 35vw, 260px" priority />
               <figcaption>The Feast</figcaption>
             </figure>
           </div>
@@ -298,6 +301,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
 
       {/* Unified Search & Filter Toolbar */}
       <div id="catalog" className="filter-toolbar">
+        <ActiveIntoView rows=".pillar-nav-bar, .category-nav-bar" current={`${pillar}/${category}`} />
         <form action="/" method="get" className="search-hub-row" role="search">
           <label className="search-input-box">
             <Icon name="search" size={18} stroke={1.8} />
@@ -305,6 +309,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
             <input
               type="search"
               name="q"
+              enterKeyHint="search"
               defaultValue={q}
               placeholder="Search attire, coolers, pots, caterers (e.g. 150L cooler, velvet agbada, party jollof)…"
             />
@@ -313,13 +318,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
           <div className="hub-select-box">
             <Icon name="pin" size={15} stroke={1.8} />
             <span className="sr">Hub location</span>
-            <select name="area" defaultValue={area}>
-              {AREAS.map((a) => (
-                <option key={a} value={a}>
-                  Hub: {a}
-                </option>
-              ))}
-            </select>
+            <HubSelect area={area} />
           </div>
 
           {event && <input type="hidden" name="event" value={event} />}
@@ -328,7 +327,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
           {color && <input type="hidden" name="color" value={color} />}
           {pillar && <input type="hidden" name="pillar" value={pillar} />}
 
-          <button type="submit" className="btn small" style={{ flex: "none" }}>
+          <button type="submit" className="btn small wide-only" style={{ flex: "none" }}>
             Search
           </button>
         </form>
@@ -369,7 +368,10 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
           </nav>
         )}
 
-        {/* Colour, event and condition filters, folded away until needed */}
+      </div>
+
+      {/* Colour, event and condition filters, folded away until needed */}
+      <div className="filter-fold">
         <details className="more-filters" open={secondaryFilterCount > 0}>
           <summary>
             <Icon name="sliders" size={16} stroke={1.8} />
@@ -445,7 +447,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
       </div>
 
       {/* Catalog Section Header */}
-      <div className="row between" style={{ alignItems: "baseline" }}>
+      <div id="listings" className="row between listings-head" style={{ alignItems: "baseline" }}>
         <div>
           <h2>
             {q

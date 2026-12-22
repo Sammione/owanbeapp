@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   CLEANING_FEE,
@@ -59,6 +59,7 @@ export function BookingForm({
   const [proofPhone, setProofPhone] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const form = useRef<HTMLDivElement>(null);
 
   const deliveryFee = !delivery || isVenue ? 0 : isEquipment ? TRUCK_DELIVERY_FEE : isService || isSouvenir ? 0 : DELIVERY_FEE;
   const cleaningFee = isService || isVenue || isSouvenir ? 0 : CLEANING_FEE;
@@ -72,6 +73,14 @@ export function BookingForm({
     return busy.some((b) => overlaps(s, e, b.start_date, b.end_date));
   }, [eventDate, busy]);
 
+  /** The pay bar stays on screen while the form may not be, so bring the field into view. */
+  function askFor(fieldId: string, message: string) {
+    setError(message);
+    const field = form.current?.querySelector<HTMLElement>(`#${fieldId}`);
+    field?.scrollIntoView({ block: "center", behavior: "smooth" });
+    field?.focus({ preventScroll: true });
+  }
+
   async function rent() {
     setError("");
     if (!signedIn) {
@@ -79,15 +88,15 @@ export function BookingForm({
       return;
     }
     if (!eventDate) {
-      setError("Choose your event date first.");
+      askFor("event-date", "Choose your event date first.");
       return;
     }
     if (eventDate < minDate) {
-      setError(`Book at least 2 days ahead. The earliest date is ${niceDate(minDate)}.`);
+      askFor("event-date", `Book at least ${minDaysNotice} days ahead. The earliest date is ${niceDate(minDate)}.`);
       return;
     }
     if (eventDate > maxDate) {
-      setError("You can book up to 6 months ahead.");
+      askFor("event-date", "You can book up to 6 months ahead.");
       return;
     }
     if (clash) {
@@ -95,11 +104,11 @@ export function BookingForm({
       return;
     }
     if (isSouvenir && customText.trim().length < 3) {
-      setError("Please enter the couple/celebrant name or monogram to print.");
+      askFor("custom-text", "Please enter the couple/celebrant name or monogram to print.");
       return;
     }
     if ((delivery || isService || isSouvenir) && address.trim().length < 8) {
-      setError("Add the event venue or delivery address.");
+      askFor("addr", "Add the event venue or delivery address.");
       return;
     }
     setLoading(true);
@@ -125,7 +134,7 @@ export function BookingForm({
   }
 
   return (
-    <div className="stack g12">
+    <div className="stack g12 booking-form" ref={form}>
       <div className="field">
         <label htmlFor="event-date">Event date</label>
         <input
@@ -184,6 +193,7 @@ export function BookingForm({
               value={proofPhone}
               onChange={(e) => setProofPhone(e.target.value)}
               placeholder="e.g. 080 3322 1100"
+              autoComplete="tel"
               maxLength={20}
             />
             <span className="hint">Our production team sends a 3D digital mockup on WhatsApp before mass printing.</span>
@@ -195,7 +205,7 @@ export function BookingForm({
             target="_blank"
             rel="noopener noreferrer"
             className="btn ghost block small"
-            style={{ borderColor: "#25D366", color: "#165337", marginTop: 12, textAlign: "center" }}
+            style={{ borderColor: "#25D366", color: "var(--ok)", marginTop: 12, textAlign: "center" }}
           >
             Chat with Souvenir Desk on WhatsApp
           </a>
@@ -207,7 +217,7 @@ export function BookingForm({
           <div className="row g10" style={{ alignItems: "center" }}>
             <Icon name="whatsapp" size={24} stroke={2} />
             <div className="stack g2" style={{ flex: 1 }}>
-              <strong className="small" style={{ color: "#165337" }}>Schedule Free Physical Tour</strong>
+              <strong className="small" style={{ color: "var(--ok)" }}>Schedule Free Physical Tour</strong>
               <span className="tiny muted">
                 Chat directly with the hall manager on WhatsApp to confirm date availability and schedule your on-site inspection.
               </span>
@@ -377,8 +387,6 @@ export function BookingForm({
         </div>
       )}
 
-      {error && <p className="error" role="alert">{error}</p>}
-
       {!isVenue && (
         <button
           type="button"
@@ -411,6 +419,7 @@ export function BookingForm({
       )}
 
       <div className="sticky-pay">
+        {error && <p className="error sticky-pay-error" role="alert">{error}</p>}
         <div className="stack">
           <span className="tiny muted">{isVenue ? "Escrow Hold" : "Pay today"}</span>
           <strong style={{ fontSize: 20 }}>{naira(total)}</strong>
@@ -420,9 +429,9 @@ export function BookingForm({
             ? "Opening Paystack…"
             : signedIn
             ? isSouvenir
-              ? `Order Custom Souvenirs (${naira(total)})`
+              ? "Order Custom Souvenirs"
               : isVenue
-              ? "Lock Date with Escrow (₦50,000)"
+              ? "Lock Date with Escrow"
               : isService
               ? "Book Service via Escrow"
               : isEquipment

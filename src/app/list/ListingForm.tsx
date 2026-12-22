@@ -479,7 +479,7 @@ export function ListingForm({
         />
       </div>
 
-      <div className="grid2">
+      <div className="grid2 form-grid">
         <div className="field">
           <label htmlFor="cat">Category</label>
           <select id="cat" className="input" value={f.category} onChange={set("category")}>
@@ -574,7 +574,7 @@ export function ListingForm({
       </div>
 
       {isFootwear && (
-        <div className="grid2">
+        <div className="grid2 form-grid">
           <div className="field">
             <label htmlFor="heel">Heel / Sole Height</label>
             <select id="heel" className="input" value={heelHeight} onChange={(e) => setHeelHeight(e.target.value)}>
@@ -602,7 +602,7 @@ export function ListingForm({
         <div className="stack g12 box" style={{ background: "rgba(22, 83, 55, 0.04)", borderColor: "rgba(22, 83, 55, 0.2)" }}>
           <strong style={{ fontSize: 16 }}>Venue Architecture &amp; Capacity Specs</strong>
 
-          <div className="grid2">
+          <div className="grid2 form-grid">
             <div className="field">
               <label htmlFor="v_theater">Theater / Cinema Capacity</label>
               <input
@@ -625,7 +625,7 @@ export function ListingForm({
             </div>
           </div>
 
-          <div className="grid2">
+          <div className="grid2 form-grid">
             <div className="field">
               <label htmlFor="v_gen">Generator &amp; Standby Power Policy</label>
               <input
@@ -648,7 +648,7 @@ export function ListingForm({
             </div>
           </div>
 
-          <div className="grid2">
+          <div className="grid2 form-grid">
             <div className="field">
               <label htmlFor="v_addr">Exact Hall Address &amp; Landmark *</label>
               <input
@@ -664,6 +664,7 @@ export function ListingForm({
               <input
                 id="v_phone"
                 type="tel"
+                autoComplete="tel"
                 className="input"
                 value={venueWhatsApp}
                 onChange={(e) => setVenueWhatsApp(e.target.value)}
@@ -781,7 +782,7 @@ export function ListingForm({
         />
       </div>
 
-      <div className="grid2">
+      <div className="grid2 form-grid">
         <div className="field">
           <label htmlFor="price">
             {isVenue ? "Hall Rental Rate (Per Event Day) (₦)" : isService ? "Package Price (₦)" : "Rental Price (3 Days) (₦)"}
@@ -833,7 +834,7 @@ export function ListingForm({
         </div>
       </div>
 
-      <label className="row g10 small" style={{ alignItems: "flex-start" }}>
+      <label className="row g10 small agree-row" style={{ alignItems: "flex-start" }}>
         <input
           type="checkbox"
           checked={agree}

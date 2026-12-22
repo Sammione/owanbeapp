@@ -93,7 +93,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       // Check URL searchParams for referral code
       if (typeof window !== "undefined") {
         const urlParams = new URLSearchParams(window.location.search);
-        const refParam = urlParams.get("ref");
+        // On /bookings/verify, ?ref= is Paystack's payment reference, not an invite code.
+        const refParam = window.location.pathname.startsWith("/bookings") ? null : urlParams.get("ref");
         if (refParam) {
           const norm = normalizeReferralCode(refParam);
           setReferralCodeState(norm);

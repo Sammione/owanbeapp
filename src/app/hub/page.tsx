@@ -56,7 +56,7 @@ export default async function Hub({ searchParams }: { searchParams: Promise<{ do
           const it = one(b.item as Rel<{ title: string; photos: string[] }>);
           return (
             <Link key={b.id} href={`/hub/bookings/${b.id}`} className="listrow">
-              <Photo src={it?.photos?.[0]} alt={it?.title ?? ""} className="thumb" />
+              <Photo src={it?.photos?.[0]} alt={it?.title ?? ""} className="thumb" sizes="72px" />
               <div className="stack" style={{ flex: 1 }}>
                 <strong className="small">{it?.title}</strong>
                 <span className="small muted">{b.delivery ? "Deliver" : "Pickup"} {niceDate(b.start_date)} · event {niceDate(b.event_date)}</span>
@@ -73,7 +73,7 @@ export default async function Hub({ searchParams }: { searchParams: Promise<{ do
           const overdue = b.end_date < today;
           return (
             <Link key={b.id} href={`/hub/bookings/${b.id}`} className="listrow">
-              <Photo src={it?.photos?.[0]} alt={it?.title ?? ""} className="thumb" />
+              <Photo src={it?.photos?.[0]} alt={it?.title ?? ""} className="thumb" sizes="72px" />
               <div className="stack" style={{ flex: 1 }}>
                 <strong className="small">{it?.title}</strong>
                 <span className="small muted">Due back {niceDate(b.end_date)}</span>
@@ -87,7 +87,7 @@ export default async function Hub({ searchParams }: { searchParams: Promise<{ do
       <Section title="New listings to inspect" count={(pending ?? []).length}>
         {(pending ?? []).map((it) => (
           <Link key={it.id} href={`/hub/items/${it.id}`} className="listrow">
-            <Photo src={it.photos?.[0]} alt={it.title} className="thumb" />
+            <Photo src={it.photos?.[0]} alt={it.title} className="thumb" sizes="72px" />
             <div className="stack" style={{ flex: 1 }}>
               <strong className="small">{it.title}</strong>
               <span className="small muted">{one(it.hub as Rel<{ name: string }>)?.name ?? "No hub"} · listed {niceDate(it.created_at.slice(0, 10))} · {naira(it.price)}</span>

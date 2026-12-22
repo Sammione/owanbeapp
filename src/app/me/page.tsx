@@ -7,6 +7,7 @@ import { ItemCard } from "@/components/ItemCard";
 import { ProfileForm } from "./ProfileForm";
 import { BankSettingsForm } from "./BankSettingsForm";
 import { setListingStatus } from "./actions";
+import { Tabs } from "@/components/Tabs";
 import { PersonaSwitcher, type PersonaMode } from "@/components/PersonaSwitcher";
 import { Icon } from "@/components/Icon";
 import { ReferralsHub } from "@/components/ReferralsHub";
@@ -96,9 +97,9 @@ export default async function Me({
               const it = one(b.item as Rel<{ title: string; photos: string[] }>);
               const [label, tone] = BOOKING_LABEL[b.status] ?? [b.status, ""];
               return (
-                <div key={b.id} className="listrow between" style={{ alignItems: "center" }}>
+                <div key={b.id} className="listrow between has-action" style={{ alignItems: "center" }}>
                   <Link href={`/items/${b.item_id}`} style={{ display: "flex", gap: 12, flex: 1, minWidth: 0, textDecoration: "none", color: "inherit" }}>
-                    <Photo src={it?.photos?.[0]} alt={it?.title ?? "Outfit"} className="thumb" />
+                    <Photo src={it?.photos?.[0]} alt={it?.title ?? "Outfit"} className="thumb" sizes="72px" />
                     <div className="stack g4" style={{ flex: 1, minWidth: 0 }}>
                       <div className="row between g8">
                         <strong className="small">{it?.title}</strong>
@@ -116,7 +117,7 @@ export default async function Me({
                   </Link>
 
                   {/* Review / Rate CTA */}
-                  <div style={{ marginLeft: 8 }}>
+                  <div className="row-action">
                     <Link
                       href={`/items/${b.item_id}`}
                       className="btn small ghost"
@@ -177,8 +178,8 @@ export default async function Me({
             const [label, tone] = ITEM_LABEL[it.status] ?? [it.status, ""];
             const count = (bookings ?? []).filter((b) => b.item_id === it.id).length;
             return (
-              <div key={it.id} className="listrow between">
-                <Photo src={it.photos?.[0]} alt={it.title} className="thumb" />
+              <div key={it.id} className="listrow between has-action">
+                <Photo src={it.photos?.[0]} alt={it.title} className="thumb" sizes="72px" />
                 <div className="stack g4" style={{ flex: 1, minWidth: 0 }}>
                   <div className="row between g8">
                     <Link href={`/items/${it.id}`}><strong className="small">{it.title}</strong></Link>
@@ -188,7 +189,7 @@ export default async function Me({
                   <span className="small muted">{count} booking{count === 1 ? "" : "s"}</span>
                   {it.status === "rejected" && it.rejection_reason && <p className="error small">{it.rejection_reason}</p>}
                 </div>
-                <div className="row g6">
+                <div className="row g6 row-action">
                   {it.status === "live" && (
                     <form action={setListingStatus}>
                       <input type="hidden" name="id" value={it.id} />
@@ -300,11 +301,8 @@ export default async function Me({
 
         <Link
           href="/list?type=venue"
-          className="btn block"
+          className="btn block green"
           style={{
-            background: "var(--grade-a, #165337)",
-            color: "#fff",
-            borderColor: "var(--grade-a, #165337)",
             textAlign: "center",
             display: "flex",
             alignItems: "center",
@@ -350,7 +348,7 @@ export default async function Me({
           className="box"
           style={{
             background: "linear-gradient(135deg, rgba(245, 165, 36, 0.14) 0%, rgba(31, 26, 57, 0.95) 100%)",
-            borderColor: "var(--gold)",
+            borderColor: "var(--brand-gold)",
             color: "#fff",
             marginBottom: 20,
             display: "flex",
@@ -364,13 +362,13 @@ export default async function Me({
           <div>
             <div className="row g8" style={{ alignItems: "center", marginBottom: 4 }}>
               <span className="pill ok" style={{ fontSize: "0.75rem", textTransform: "uppercase" }}>Admin Role Active</span>
-              <strong style={{ color: "var(--gold)", fontSize: "1.05rem" }}>Owambe Hub &amp; Operations Desk</strong>
+              <strong style={{ color: "var(--brand-gold)", fontSize: "1.05rem" }}>Owambe Hub &amp; Operations Desk</strong>
             </div>
             <p className="small muted" style={{ margin: 0, color: "rgba(255,255,255,0.75)" }}>
               You are signed in as an administrator. You can review pending listings, manage checkouts, and issue deposit refunds.
             </p>
           </div>
-          <Link href="/hub" className="btn small" style={{ background: "var(--gold)", color: "#111", fontWeight: 700 }}>
+          <Link href="/hub" className="btn small" style={{ background: "var(--brand-gold)", color: "#111", fontWeight: 700 }}>
             Enter Admin Hub Dashboard →
           </Link>
         </div>
@@ -387,18 +385,7 @@ export default async function Me({
         )}
       </div>
 
-      <nav className="tabs" aria-label="Account sections">
-        {activeTabs.map((t) => (
-          <Link
-            key={t.key}
-            href={`/me?mode=${activeMode}&tab=${t.key}`}
-            className={tab === t.key ? "on" : ""}
-            aria-current={tab === t.key ? "page" : undefined}
-          >
-            {t.label}
-          </Link>
-        ))}
-      </nav>
+      <Tabs tabs={activeTabs} current={tab} mode={activeMode} />
 
       {!profile?.full_name && tab !== "profile" && (
         <p className="notice">

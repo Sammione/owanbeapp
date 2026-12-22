@@ -126,6 +126,7 @@ export default function BundlesPage() {
                       style={{ width: 18, height: 18, accentColor: "var(--accent-gold)" }}
                     />
                     <Photo
+                      sizes="72px"
                       src={item.photos?.[0]}
                       alt={item.title}
                       className="cart-item-thumb"
@@ -143,7 +144,7 @@ export default function BundlesPage() {
                       </span>
                     </div>
                   </div>
-                  <div style={{ textAlign: "right", marginLeft: 12 }}>
+                  <div className="bundle-slot-price">
                     <strong style={{ fontSize: "1rem" }}>{naira(item.price)}</strong>
                     <span className="tiny muted" style={{ display: "block" }}>+{naira(item.deposit)} dep.</span>
                   </div>

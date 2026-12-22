@@ -142,7 +142,7 @@ function HallLoginInner() {
   }
 
   return (
-    <div className="container narrow" style={{ maxWidth: 520, margin: "20px auto 60px" }}>
+    <div className="container narrow" style={{ maxWidth: 520 }}>
       <div className="row between" style={{ alignItems: "center", marginBottom: 12 }}>
         <Link href="/" className="iconbtn" aria-label="Back to home">
           <Icon name="back" stroke={2} />
@@ -181,7 +181,7 @@ function HallLoginInner() {
         <p className="tiny muted" style={{ margin: "0 0 12px", lineHeight: 1.5 }}>
           Experience the Hall Manager dashboard with active 30-day launch trial, catalog analytics, and WhatsApp inquiry tracker.
         </p>
-        <div className="box" style={{ background: "rgba(0, 0, 0, 0.2)", padding: 10, marginBottom: 12 }}>
+        <div className="box" style={{ background: "var(--bg-inset)", padding: 10, marginBottom: 12 }}>
           <div className="line" style={{ fontSize: 13, marginBottom: 2 }}>
             <span className="muted">Venue:</span>
             <strong>{HALL_DEMO_ACCOUNT.businessName}</strong>
@@ -199,11 +199,8 @@ function HallLoginInner() {
           type="button"
           onClick={triggerDemoLogin}
           disabled={demoLoading || loading}
-          className="btn block small"
+          className="btn block small green"
           style={{
-            background: "var(--grade-a, #165337)",
-            color: "#fff",
-            borderColor: "var(--grade-a, #165337)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -300,6 +297,7 @@ function HallLoginInner() {
                 id="otp_code"
                 type="text"
                 inputMode="numeric"
+                autoComplete="one-time-code"
                 className="input"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}

@@ -6,6 +6,7 @@ import { useCart } from "@/context/CartContext";
 import { Icon } from "@/components/Icon";
 import { Photo } from "@/components/Photo";
 import { naira, niceDate } from "@/lib/format";
+import { useSheet } from "@/lib/sheet";
 
 export function CartDrawer() {
   const router = useRouter();
@@ -41,6 +42,8 @@ export function CartDrawer() {
   const [error, setError] = useState<string | null>(null);
   const [promoInput, setPromoInput] = useState("");
   const [promoMessage, setPromoMessage] = useState<{ text: string; type: "ok" | "err" } | null>(null);
+
+  useSheet(isOpen, closeCart);
 
   if (!isOpen) return null;
 
@@ -125,7 +128,6 @@ export function CartDrawer() {
             className="iconbtn"
             onClick={closeCart}
             aria-label="Close basket"
-            style={{ width: 36, height: 36 }}
           >
             <Icon name="x" size={18} stroke={2} />
           </button>
@@ -224,6 +226,7 @@ export function CartDrawer() {
                 {items.map((item) => (
                   <div key={item.id} className="cart-item-row">
                     <Photo
+                      sizes="72px"
                       src={item.photos?.[0]}
                       alt={item.title}
                       className="cart-item-thumb"

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 
@@ -19,7 +20,7 @@ export function CategoryTiles() {
           href={`/?pillar=${t.pillar}#catalog`}
           className={`cat-tile ${t.feature ? "feature" : ""}`}
         >
-          <img src={t.img} alt="" loading="lazy" />
+          <Image src={t.img} alt="" fill sizes={t.feature ? "(max-width: 899px) 100vw, 520px" : "(max-width: 899px) 50vw, 370px"} />
           <span className="cat-tile-shade" aria-hidden="true" />
           <span className="cat-tile-text">
             <span className="cat-tile-title">{t.title}</span>

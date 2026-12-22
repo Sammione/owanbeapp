@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Icon } from "./Icon";
 import { CartButton } from "./CartButton";
 
@@ -33,25 +33,37 @@ export function TopLinks({ signedIn, staff }: { signedIn: boolean; staff: boolea
 
 export function BottomNav({ staff }: { staff: boolean }) {
   const path = usePathname();
+  const params = useSearchParams();
+  const onMe = path === "/me";
+  const tab = params.get("tab") ?? (params.get("mode") === "lender" ? "listings" : "rentals");
   const items = [
-    { href: "/", label: "Explore", icon: "explore", match: (p: string) => p === "/" || p.startsWith("/items") },
-    { href: "/me?mode=renter&tab=saved", label: "Saved", icon: "heart", match: () => false },
-    { href: "/list", label: "List", icon: "plus", plus: true, match: (p: string) => p.startsWith("/list") },
-    { href: "/me?mode=renter&tab=rentals", label: "Rentals", icon: "cal", match: (p: string) => p.startsWith("/me") || p.startsWith("/bookings") },
+    { href: "/", label: "Explore", icon: "explore", active: path === "/" || path.startsWith("/items") || path.startsWith("/bundles") },
+    { href: "/me?mode=renter&tab=saved", label: "Saved", icon: "heart", active: onMe && tab === "saved" },
+    { href: "/list", label: "List", icon: "plus", plus: true, active: path.startsWith("/list") },
+    { href: "/me?mode=renter&tab=rentals", label: "Rentals", icon: "cal", active: (onMe && tab === "rentals") || path.startsWith("/bookings") },
     staff
-      ? { href: "/hub", label: "Hub", icon: "hub", match: (p: string) => p.startsWith("/hub") }
-      : { href: "/me?mode=renter&tab=profile", label: "Account", icon: "user", match: () => false },
+      ? { href: "/hub", label: "Hub", icon: "hub", active: path.startsWith("/hub") }
+      : { href: "/me?mode=renter&tab=profile", label: "Account", icon: "user", active: (onMe && tab !== "saved" && tab !== "rentals") || path === "/login" },
   ];
   return (
     <nav className="bottomnav" aria-label="Main">
       {items.map((it) =>
         it.plus ? (
-          <Link key={it.href} href={it.href} className="plus" aria-label="List an outfit or shoes">
-            <Icon name="plus" size={24} stroke={2.4} />
+          <Link
+            key={it.href}
+            href={it.href}
+            className={`plus ${it.active ? "active" : ""}`}
+            aria-label="List an outfit or shoes"
+            aria-current={it.active ? "page" : undefined}
+          >
+            <span className="plus-disc">
+              <Icon name="plus" size={22} stroke={2.4} />
+            </span>
+            {it.label}
           </Link>
         ) : (
-          <Link key={it.href} href={it.href} className={it.match(path) ? "active" : ""} aria-current={it.match(path) ? "page" : undefined}>
-            <Icon name={it.icon} size={22} />
+          <Link key={it.href} href={it.href} className={it.active ? "active" : ""} aria-current={it.active ? "page" : undefined}>
+            <Icon name={it.icon} size={22} filled={it.active && it.icon === "heart"} />
             {it.label}
           </Link>
         )

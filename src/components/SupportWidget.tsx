@@ -1,6 +1,8 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { OPEN_SUPPORT } from "@/components/SupportButton";
+import { useSheet } from "@/lib/sheet";
 
 const WHATSAPP_NUMBER = "2348120628065";
 const DISPLAY_PHONE = "+234 812 062 8065";
@@ -49,6 +51,14 @@ export function SupportWidget() {
   const [bookingRef, setBookingRef] = useState("");
   const [details, setDetails] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  useSheet(isOpen, () => setIsOpen(false));
+
+  useEffect(() => {
+    const show = () => setIsOpen(true);
+    window.addEventListener(OPEN_SUPPORT, show);
+    return () => window.removeEventListener(OPEN_SUPPORT, show);
+  }, []);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -127,7 +137,6 @@ export function SupportWidget() {
                 className="iconbtn"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close support desk"
-                style={{ width: 34, height: 34 }}
               >
                 <Icon name="x" size={16} stroke={2.2} />
               </button>
@@ -185,8 +194,8 @@ export function SupportWidget() {
                       </div>
                     </div>
 
-                    <div className="row g8">
-                      <div className="field" style={{ flex: 1 }}>
+                    <div className="grid2 form-grid">
+                      <div className="field">
                         <label htmlFor="sup-name" className="tiny-label">
                           Your Name (Optional)
                         </label>
@@ -199,13 +208,14 @@ export function SupportWidget() {
                           onChange={(e) => setName(e.target.value)}
                         />
                       </div>
-                      <div className="field" style={{ flex: 1 }}>
+                      <div className="field">
                         <label htmlFor="sup-phone" className="tiny-label">
                           Your Phone (Optional)
                         </label>
                         <input
                           id="sup-phone"
                           type="tel"
+                          autoComplete="tel"
                           className="input small"
                           placeholder="0803 000 0000"
                           value={phone}

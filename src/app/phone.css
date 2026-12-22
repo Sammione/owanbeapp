@@ -1,0 +1,701 @@
+/* ==========================================================================
+   PHONE LAYOUT
+   Everything here is either limited to phones (max-width: 819px, where the
+   bottom bar shows) or fills in a class the pages used but globals.css never
+   defined. Desktop keeps the look it had.
+   ========================================================================== */
+
+/* ---------- Classes that had no styles ---------- */
+.g2 { gap: 2px; }
+.g14 { gap: 14px; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Earnings strip on the listing form */
+.band {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--brand-indigo);
+  color: rgba(244, 241, 255, 0.78);
+  border: 1px solid rgba(245, 165, 36, 0.28);
+}
+
+.band h2 {
+  margin-top: 4px;
+  color: var(--brand-gold);
+  font-size: 22px;
+}
+
+/* Tick on the booking confirmation */
+.success {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+/* Grade letters on the hub inspection form */
+.grade {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.grade.A { background: var(--grade-a-bg); color: var(--grade-a); }
+.grade.B { background: var(--grade-b-bg); color: var(--grade-b); }
+.grade.C { background: var(--grade-c-bg); color: var(--grade-c); }
+
+/* Brand green, readable in light and dark (--grade-a turns pale in dark mode) */
+.btn.green {
+  background: #165337;
+  border-color: #165337;
+  color: #FFFFFF;
+}
+
+/* The "earned so far" amount was white on near-white in dark mode */
+.kpi.dark {
+  background: var(--brand-indigo);
+  border-color: rgba(245, 165, 36, 0.28);
+}
+.kpi.dark span { color: rgba(244, 241, 255, 0.75); }
+
+/* ---------- Loading shapes ---------- */
+.skeleton,
+.photo {
+  background-color: var(--bg-inset);
+}
+
+.skeleton {
+  border-radius: var(--radius-md);
+  animation: skeletonPulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-photo { aspect-ratio: 4 / 5; }
+
+@keyframes skeletonPulse {
+  50% { opacity: 0.55; }
+}
+
+/* ---------- Photos on the item page ---------- */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-gallery-wrap { min-width: 0; }
+.gallery-stage { position: relative; }
+
+.gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: var(--radius-lg);
+}
+
+.gallery-track::-webkit-scrollbar { display: none; }
+
+.gallery-track > .photo {
+  flex: 0 0 100%;
+  height: auto;
+  scroll-snap-align: start;
+}
+
+.gallery .thumbs .photo {
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.gallery-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(21, 17, 42, 0.72);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- Shared bits ---------- */
+.filter-fold { margin-top: -18px; }
+.filter-fold .more-filters { border-top: 0; padding-top: 0; }
+#listings { scroll-margin-top: 280px; }
+
+.sticky-pay { flex-wrap: wrap; }
+.sticky-pay-error { flex: 1 0 100%; }
+
+.bundle-slot-price {
+  flex: none;
+  text-align: right;
+  margin-left: 12px;
+}
+
+.header-icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+@media (min-width: 820px) {
+  .plus-disc { display: contents; }
+  .seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Touch screens keep the last tapped thing "hovered", so drop hover effects there */
+@media (hover: none) {
+  .btn:hover,
+  .btn.gold:hover { opacity: 1; transform: none; }
+  .card:hover .card-media img,
+  .cat-tile:hover img,
+  .collage-tile:hover img { transform: none; }
+  .cat-tile:hover,
+  .promo-card:hover,
+  .bundle-slot:hover { transform: none; }
+}
+
+/* ==========================================================================
+   PHONES
+   ========================================================================== */
+@media (max-width: 819px) {
+  .wide-only { display: none !important; }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    scroll-padding: 72px 0 120px;
+  }
+
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+
+  a, button, summary, label, select { touch-action: manipulation; }
+
+  .btn:active,
+  .iconbtn:active,
+  .chip:active,
+  .cat-tile:active,
+  .promo-card:active,
+  .card:active { transform: scale(0.98); }
+
+  /* The page behind an open panel stays still */
+  html[data-sheet-open],
+  html[data-sheet-open] body { overflow: hidden; }
+
+  /* Sections fading in while scrolling left blank gaps on slower phones */
+  .reveal,
+  .outfit-grid > * { animation: none; }
+
+  /* Blur is slow on budget phones; these surfaces are nearly solid anyway */
+  .topbar,
+  .bottomnav,
+  .cart-backdrop,
+  .support-backdrop,
+  .card-tag-left,
+  .cat-tile-arrow {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .topbar, .bottomnav { background: var(--bg); }
+
+  h1 { font-size: 28px; }
+
+  .container {
+    --container-pad: 16px;
+    padding: 16px var(--container-pad) 28px;
+    gap: 20px;
+  }
+
+  /* ---------- Header ---------- */
+  .topbar {
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 6px 16px;
+    gap: 8px;
+  }
+
+  .brand-logo { min-height: 44px; min-width: 0; gap: 8px; }
+  .brand-logo-img { width: 34px; height: 34px; border-radius: 9px; }
+  .brand-name { font-size: 18px; }
+
+  .topbar .cart-trigger-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+  }
+
+  .topbar .cart-trigger-btn svg { width: 20px; height: 20px; }
+  .topbar .cart-trigger-label { display: none; }
+
+  .topbar .cart-badge-count {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    background: var(--brand-gold);
+    color: #1A1206;
+  }
+
+  .header-signin { min-height: 40px; margin: 0 8px 0 4px; }
+
+  /* ---------- Bottom bar ---------- */
+  .bottomnav {
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    justify-content: stretch;
+    transition: transform 0.15s ease;
+  }
+
+  .bottomnav a {
+    flex: 1;
+    min-width: 0;
+    min-height: 56px;
+    gap: 4px;
+  }
+
+  .bottomnav a.active { color: var(--accent-gold); }
+
+  .bottomnav a.plus {
+    width: auto;
+    height: auto;
+    min-width: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink-muted);
+  }
+
+  .bottomnav a.plus.active { color: var(--accent-gold); }
+
+  .plus-disc {
+    width: 40px;
+    height: 32px;
+    margin: -5px 0 -1px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand-gold-gradient);
+    color: #1A1206;
+  }
+
+  /* Support is a header button on phones */
+  .support-floating-btn { display: none; }
+
+  /* Give the form the whole screen while typing */
+  html[data-keyboard] .bottomnav,
+  html[data-keyboard] .sticky-pay { display: none; }
+
+  /* ---------- Home: search first, then a shorter welcome ---------- */
+  .home > .filter-toolbar { order: -1; }
+
+  .filter-toolbar {
+    gap: 12px;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .search-hub-row { flex-direction: row; gap: 8px; }
+
+  .search-input-box,
+  .hub-select-box {
+    min-height: 48px;
+    border-radius: 14px;
+    background: var(--bg-subtle);
+  }
+
+  .search-input-box { min-width: 0; }
+  .search-input-box input { min-width: 0; font-size: 16px; text-overflow: ellipsis; }
+  .search-input-box input::placeholder { font-size: 14px; }
+
+  .hub-select-box { position: relative; padding: 0 10px; gap: 4px; }
+  .hub-select-box select { min-height: 46px; max-width: 108px; font-size: 13px; }
+
+  .pillar-nav-bar {
+    margin: 0 calc(-1 * var(--container-pad));
+    padding: 0 var(--container-pad);
+  }
+
+  .pillar-pill-btn { min-height: 40px; }
+  .cat-link { min-height: 40px; display: inline-flex; align-items: center; }
+  .filter-pill, .swatch-chip { min-height: 40px; display: inline-flex; align-items: center; }
+  .more-filters > summary { min-height: 40px; }
+  .filter-fold { margin-top: 0; }
+
+  /* Colours and events scroll sideways here instead of filling the screen */
+  .filter-group .color-swatches-row,
+  .filter-group .sub-filters-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--container-pad));
+    padding: 1px var(--container-pad);
+  }
+
+  .brand-hero {
+    gap: 16px;
+    padding: 20px 16px 16px;
+    border-radius: 20px;
+    box-shadow: none;
+  }
+
+  .brand-hero-text { gap: 12px; }
+  .brand-hero-kicker { font-size: 10.5px; letter-spacing: 0.1em; }
+  .brand-hero-heading { font-size: clamp(26px, 8vw, 34px); line-height: 1.1; }
+  .brand-hero-body { font-size: 14px; line-height: 1.5; }
+  .brand-hero-actions { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
+  .brand-hero-actions .btn { flex: 1; width: auto; padding: 0 10px; }
+  .brand-hero-trust { gap: 6px 14px; font-size: 12px; padding-top: 0; }
+  .btn.gold::after { animation: none; }
+  .btn.gold { box-shadow: none; }
+
+  .brand-hero-collage {
+    height: 120px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+    gap: 8px;
+  }
+
+  .collage-tile { border-radius: 12px; box-shadow: none; }
+  .collage-tile.venue { grid-row: auto; }
+  .collage-tile figcaption { left: 8px; bottom: 6px; font-size: 13px; gap: 5px; }
+
+  .event-ribbon { margin-top: 0; padding: 0; }
+  .ribbon-item a { font-size: 17px; padding: 12px 18px; }
+
+  .section-head { margin-bottom: 12px; }
+  .section-head h2, .listings-head h2 { font-size: 22px; }
+
+  .cat-tiles { grid-auto-rows: 116px; gap: 10px; }
+  .cat-tile { border-radius: 14px; }
+  .cat-tile.feature { grid-row: span 1; }
+
+  .promo-row { gap: 10px; }
+  .promo-card { padding: 14px; gap: 12px; border-radius: 14px; }
+
+  .listings-head { gap: 12px; }
+  .listings-head > a { flex: none; padding: 12px 0; }
+  #listings { scroll-margin-top: 72px; }
+
+  .outfit-grid { gap: 20px 12px; }
+  .card-media { border-radius: 14px; }
+  .card-media .photo { border-radius: 0; }
+  .card-details { padding-top: 8px; }
+  .card-details > .row { margin-bottom: 0 !important; }
+  .card-details > .row > * { min-width: 0; }
+
+  .card-category {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-title { font-size: 14px; }
+  .card-retail-val { margin-left: 0; }
+
+  .standard-section { padding: 28px 0 8px; gap: 20px; }
+  .standard-grid { gap: 20px; }
+  .owner-banner { padding: 24px 20px; gap: 18px; }
+  .owner-banner .btn { width: 100%; }
+
+  /* ---------- Footer: just the links that aren't elsewhere on the screen ---------- */
+  .luxury-footer { padding: 24px 16px; }
+  .footer-top { gap: 20px; }
+  .footer-logo-link, .footer-tagline { display: none; }
+  .footer-col { gap: 0; }
+  .footer-col a { padding: 10px 0; }
+  .footer-col p { display: none; }
+  .footer-bottom { margin-top: 16px; padding-top: 16px; gap: 6px; text-align: center; }
+
+  /* ---------- Item page ---------- */
+  .item-page { position: relative; }
+
+  .item-topbar .iconbtn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+
+  .item-topbar.over-photo {
+    position: absolute;
+    z-index: 5;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    pointer-events: none;
+  }
+
+  .item-topbar.over-photo > * { pointer-events: auto; }
+  .item-topbar.over-photo .iconbtn { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); border-color: transparent; }
+
+  .gallery-stage,
+  .gallery-bleed { margin: 0 calc(-1 * var(--container-pad)); }
+  .over-photo + .item-layout-grid .gallery-stage,
+  .gallery-bleed { margin-top: -16px; }
+
+  .gallery-track { border-radius: 0; }
+
+  .gallery-track > .photo {
+    aspect-ratio: 1 / 1.08;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .thumbs { scrollbar-width: none; }
+  .thumbs button { width: 56px; height: 68px; border-radius: 10px; }
+
+  /* Long button labels used to push the page wider than the phone */
+  .item-layout-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .container > *, .item-info-stack > * { min-width: 0; }
+  .item-info-stack { gap: 16px; }
+  .item-price-banner { padding: 12px 0; }
+  .item-price-banner .price-naira { font-size: 24px; }
+  .item-price-banner .price-anchor { margin-left: 0; }
+  .partner-hub-card { flex-wrap: wrap; }
+  .partner-hub-card > .stack { min-width: 0; flex-basis: 60% !important; }
+
+  .ctl-head { flex-wrap: wrap; gap: 8px; }
+
+  /* The price and the booking button stay under the thumb, in place of the tabs */
+  .sticky-pay {
+    position: fixed;
+    z-index: 55;
+    left: 0;
+    right: 0;
+    bottom: calc(65px + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    padding: 10px 16px;
+    gap: 8px 14px;
+  }
+
+  .sticky-pay .btn {
+    min-height: 48px;
+    padding: 0 12px;
+    white-space: normal;
+    line-height: 1.25;
+    border-radius: 12px;
+  }
+
+  @supports selector(:has(a)) {
+    body:has(.sticky-pay) .bottomnav { display: none; }
+    .sticky-pay {
+      bottom: 0;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  /* ---------- Forms ---------- */
+  .field label, .label { font-size: 14px; }
+
+  .input, select.input, textarea.input {
+    min-height: 48px;
+    /* 16px stops phones zooming in when a box is tapped */
+    font-size: 16px;
+    border-radius: 12px;
+  }
+
+  .form-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .btn { border-radius: 12px; min-height: 48px; }
+  .btn.small { min-height: 40px; border-radius: 10px; }
+  .btn.block { white-space: normal; line-height: 1.25; padding: 8px 16px; height: auto !important; }
+
+  .iconbtn { width: 44px; height: 44px; border-radius: 12px; }
+
+  .seg button { min-height: 56px; border-radius: 12px; }
+  .login-mode-toggle button { min-height: 46px; }
+
+  .uploads { gap: 8px; }
+  .upload { border-radius: 12px; }
+  /* Larger target than the visible cross */
+  .upload .remove { width: 32px; height: 32px; border-radius: 50%; padding: 0; }
+
+  .checklist label { min-height: 48px; border-radius: 12px; }
+  .checklist input { width: 22px; height: 22px; }
+  .agree-row { padding: 8px 0; }
+  .agree-row input { flex: none; width: 24px !important; height: 24px !important; margin: 0; }
+
+  .box { padding: 16px; border-radius: 14px; }
+  .line { align-items: flex-start; }
+  .line > :last-child { text-align: right; overflow-wrap: break-word; }
+
+  .demo-persona { flex-wrap: wrap; }
+  .demo-persona .btn { width: 100%; }
+
+  /* ---------- Account ---------- */
+  .persona-switcher-wrap { margin: 0; padding: 0; gap: 8px; background: none; border: 0; }
+
+  .persona-switcher-pill {
+    flex-direction: row;
+    max-width: none;
+    gap: 4px;
+    border-radius: 14px;
+  }
+
+  .persona-tab-btn {
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+
+  .persona-tab-dot { display: none; }
+
+  /* The row was wider than the page and made the whole screen slide sideways */
+  .tabs {
+    margin: 0 calc(-1 * var(--container-pad));
+    padding: 0 var(--container-pad);
+    scrollbar-width: none;
+    position: relative;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a { min-height: 44px; display: inline-flex; align-items: center; }
+
+  .kpi strong { font-size: 19px; }
+  .listrow { border-radius: 14px; }
+  .listrow.has-action { flex-wrap: wrap; }
+  .listrow.has-action > .row-action { flex: 1 0 100%; margin: 0; }
+  .listrow.has-action > .row-action:empty { display: none; }
+  .row-action .btn, .row-action form { width: 100%; }
+
+  /* What you rented and its pickup code come before the reminders card */
+  .rental-notification-card { order: 1; }
+  .reminder-row { flex-wrap: wrap; gap: 4px; }
+  .reminder-row > .row { align-items: flex-start !important; }
+  .reminder-row > .tiny { flex: 1 0 100%; margin-left: 24px !important; }
+
+  /* ---------- Basket, support and reviews as sheets ---------- */
+  .cart-panel,
+  .support-panel {
+    height: 92vh;
+    height: 92dvh;
+    border-left: 0;
+  }
+
+  .cart-header,
+  .support-header { position: relative; padding: 18px 12px 10px 16px; }
+
+  .cart-header::before,
+  .support-header::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: var(--border);
+  }
+
+  .cart-content-scroll,
+  .support-content-scroll,
+  .review-sheet {
+    padding: 16px;
+    overscroll-behavior: contain;
+  }
+
+  /* Flex squeezed the rows once the basket was longer than the screen */
+  .cart-content-scroll > *,
+  .support-content-scroll > * { flex-shrink: 0; }
+
+  .cart-item-title { max-width: none; flex: 1; min-width: 0; }
+  .cart-remove-btn { width: 40px; height: 40px; margin: -8px -8px 0 0; }
+  .cart-qty-controls { height: 40px; }
+  .cart-qty-controls button { width: 40px; height: 40px; font-size: 18px; }
+
+  .cart-pinned-footer {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .support-tab-btn { min-height: 44px; }
+
+  .review-backdrop { align-items: flex-end !important; }
+
+  .review-sheet {
+    margin: 0 !important;
+    max-width: none !important;
+    max-height: 92vh;
+    border-radius: 18px 18px 0 0 !important;
+    padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .seg3 { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .seg3 button { min-height: 46px; }
+
+  /* ---------- Bundles and About ---------- */
+  .bundle-hero { padding: 60px 16px 20px; border-radius: 20px; gap: 12px; box-shadow: none; }
+  .bundle-hero-title { font-size: 30px; }
+  .bundle-hero-body { font-size: 14px; line-height: 1.5; }
+  .bundle-back { top: 12px; left: 12px; width: 44px; height: 44px; }
+  .bundle-presets { flex-direction: column; align-self: stretch; }
+  .bundle-preset { justify-content: center; min-height: 46px; padding: 8px 14px; }
+  .bundle-slot-price { margin-left: 8px; }
+
+  .about-hero-clean.brand-panel { margin: 16px 16px 0; padding: 32px 20px; border-radius: 20px; box-shadow: none; }
+  .about-article-section,
+  .about-founders-clean,
+  .about-steps-section,
+  .about-hubs-section { padding: 36px 16px 0; }
+  .about-page { padding-bottom: 32px; }
+  /* Two 320px-wide cards could not fit a 320px phone */
+  .founders-clean-grid { grid-template-columns: minmax(0, 1fr); }
+  .founder-clean-card { padding: 20px 18px; }
+  .founders-together-box.brand-panel { padding: 20px 18px; }
+}
+
+/* ---------- The smallest phones ---------- */
+@media (max-width: 359px) {
+  .brand-hero-actions { flex-wrap: wrap; }
+  .brand-hero-actions .btn { flex: 1 0 100%; }
+  .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bundle-slot .row.g12 { gap: 8px; }
+  .hub-select-box svg { display: none; }
+}

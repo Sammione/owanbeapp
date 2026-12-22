@@ -74,9 +74,9 @@ export default async function ItemPage({
   const isVenue = isVenueCategory(item.category);
 
   return (
-    <div className="container">
-      {/* Top action row */}
-      <div className="row between">
+    <div className="container item-page">
+      {/* Top action row. On phones it floats over the photo unless a notice sits above it. */}
+      <div className={`row between item-topbar ${!sp.cancelled && item.status === "live" ? "over-photo" : ""}`}>
         <Link href="/" className="iconbtn" aria-label={isVenue ? "Back to venues" : "Back to outfits"}>
           <Icon name="back" stroke={2} />
         </Link>
@@ -148,10 +148,20 @@ export default async function ItemPage({
             {/* Price Banner */}
             <div className="item-price-banner">
               <span className="price-naira">{naira(item.price)}</span>
-              <span className="price-sub">/ 3-day rental</span>
-              <span className="price-anchor">
-                Est. Retail {naira(estimatedRetail)}
+              <span className="price-sub">
+                {isVenue
+                  ? "/ event day"
+                  : isServiceCategory(item.category)
+                  ? "/ event"
+                  : isSouvenirCategory(item.category)
+                  ? "/ pack"
+                  : "/ 3-day rental"}
               </span>
+              {!isVenue && !isSouvenirCategory(item.category) && (
+                <span className="price-anchor">
+                  Est. Retail {naira(estimatedRetail)}
+                </span>
+              )}
             </div>
           </div>
 
@@ -170,7 +180,7 @@ export default async function ItemPage({
                 {hub ? `Intermediated & sanitized at ${hub.name} (${hub.area})` : "Handover managed via verified partner hub"}
               </span>
               {!isOwner && (
-                <span className="tiny" style={{ color: "var(--accent, #F5A524)", opacity: 0.9 }}>
+                <span className="tiny" style={{ color: "var(--accent-gold)", opacity: 0.9 }}>
                   Verified anonymous transaction · Zero direct party contact
                 </span>
               )}
@@ -198,7 +208,7 @@ export default async function ItemPage({
           {item.description && (
             <div className="stack g6">
               <span className="label">About this look</span>
-              <p className="muted" style={{ lineHeight: 1.6 }}>{item.description}</p>
+              <p className="muted" style={{ lineHeight: 1.6, whiteSpace: "pre-line" }}>{item.description}</p>
             </div>
           )}
 

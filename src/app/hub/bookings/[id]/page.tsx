@@ -28,7 +28,7 @@ export default async function HubBooking({ params, searchParams }: { params: Pro
       <Link href="/hub" className="iconbtn" aria-label="Back to hub"><Icon name="back" stroke={2.2} /></Link>
       {sp.error && <p className="notice bad" role="alert">{sp.error}</p>}
       <div className="listrow">
-        <Photo src={item?.photos?.[0]} alt={item?.title ?? ""} className="thumb" />
+        <Photo src={item?.photos?.[0]} alt={item?.title ?? ""} className="thumb" sizes="72px" />
         <div className="stack g4" style={{ flex: 1 }}>
           <strong>{item?.title}</strong>
           <span className="small muted">Tag {item?.tag_code ?? "—"} · Grade {item?.grade ?? "—"}</span>
