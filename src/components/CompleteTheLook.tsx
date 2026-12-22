@@ -134,7 +134,7 @@ export function CompleteTheLook({
               <span className="tiny muted">{currentItem.category} (Main Attire)</span>
             </div>
           </div>
-          <span className="small" style={{ fontWeight: 700 }}>{naira(currentItem.price)}</span>
+          <span className="small" style={{ fontWeight: 700, whiteSpace: "nowrap" }}>{naira(currentItem.price)}</span>
         </div>
 
         {/* Slot 2, 3, 4: Matching Accessories */}
@@ -170,7 +170,7 @@ export function CompleteTheLook({
                   <span className="tiny muted">{acc.category} {acc.size_label ? `· ${acc.size_label}` : ""}</span>
                 </div>
               </div>
-              <span className="small" style={{ fontWeight: 700 }}>+{naira(acc.price)}</span>
+              <span className="small" style={{ fontWeight: 700, whiteSpace: "nowrap" }}>+{naira(acc.price)}</span>
             </div>
           );
         })}

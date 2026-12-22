@@ -146,7 +146,7 @@ export function CartDrawer() {
               href="/bundles"
               className="btn small"
               onClick={closeCart}
-              style={{ marginTop: 12, display: "inline-block" }}
+              style={{ marginTop: 12, display: "inline-flex" }}
             >
               ✨ Try Outfit Bundle Builder (15% Off)
             </Link>
